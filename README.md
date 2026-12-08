@@ -4,7 +4,7 @@ The multilingual product website for [Oficina CAM](https://github.com/gitalexcam
 
 **Website:** https://www.oficinacam.com/
 
-**Browser app:** https://gitalexcampos.github.io/oficina-cam/
+**Browser app:** https://app.oficinacam.com/
 
 This repository is independent of the application. Publishing this site does not replace or deploy the CAM application or create a desktop release.
 
