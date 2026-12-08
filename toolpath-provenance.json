@@ -1,0 +1,41 @@
+{
+  "description": "Actual paths generated with Oficina CAM core on built-in synthetic example meshes. Isometric vector render, not a machine test.",
+  "records": [
+    {
+      "operation": "face",
+      "paths": 1,
+      "moves": 81,
+      "bytes": 169417
+    },
+    {
+      "operation": "rough",
+      "paths": 75,
+      "moves": 1328,
+      "bytes": 204331
+    },
+    {
+      "operation": "adaptive3d",
+      "paths": 21,
+      "moves": 7768,
+      "bytes": 384672
+    },
+    {
+      "operation": "profile2d",
+      "paths": 6,
+      "moves": 813,
+      "bytes": 115313
+    },
+    {
+      "operation": "contours2d",
+      "paths": 109,
+      "moves": 3395,
+      "bytes": 186907
+    },
+    {
+      "operation": "parallel",
+      "paths": 57,
+      "moves": 1346,
+      "bytes": 204382
+    }
+  ]
+}

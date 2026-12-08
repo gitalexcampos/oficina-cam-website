@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gitalexcampos.github.io/oficina-cam-website/sitemap.xml

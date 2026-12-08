@@ -1,0 +1,95 @@
+export const RELEASE_PAGE = 'https://github.com/gitalexcampos/oficina-cam/releases/latest';
+export const RELEASE_API = 'https://api.github.com/repos/gitalexcampos/oficina-cam/releases/latest';
+
+const formats = {
+  'windows-exe': /_windows-x64\.exe$/i,
+  'windows-msi': /_windows-x64\.msi$/i,
+  'mac-arm': /_macos-arm64\.dmg$/i,
+  'mac-intel': /_macos-x64\.dmg$/i,
+  'linux-appimage': /_linux-x64\.AppImage$/i,
+  'linux-deb': /_linux-x64\.deb$/i,
+};
+
+// Resolve only installers in the current stable release. Never retain a previous
+// release as a fallback: the official latest-release page is the fallback.
+export function resolveInstallers(release) {
+  if (!release || release.draft || release.prerelease || !Array.isArray(release.assets) || typeof release.tag_name !== 'string') {
+    throw new Error('Invalid stable release');
+  }
+  const links = {};
+  for (const [platform, pattern] of Object.entries(formats)) {
+    const asset = release.assets.find(a => typeof a.name === 'string' && pattern.test(a.name));
+    if (!asset) continue;
+    try {
+      const url = new URL(asset.browser_download_url);
+      const prefix = '/gitalexcampos/oficina-cam/releases/download/';
+      if (url.origin !== 'https://github.com' || !url.pathname.startsWith(prefix) || url.username || url.password) continue;
+      const parts = url.pathname.slice(prefix.length).split('/');
+      if (parts.length !== 2 || decodeURIComponent(parts[0]) !== release.tag_name || decodeURIComponent(parts[1]) !== asset.name) continue;
+      links[platform] = url.href;
+    } catch { /* Keep the official release page for malformed assets. */ }
+  }
+  return { version: release.tag_name, links };
+}
+
+async function loadDownloads() {
+  const status = document.querySelector('#release-status');
+  const buttons = [...document.querySelectorAll('[data-asset]')];
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  const fallback = button => {
+    button.href = RELEASE_PAGE;
+    button.querySelector('.filetype').textContent = status.dataset.fallbackLink;
+  };
+  try {
+    const response = await fetch(RELEASE_API, {signal: controller.signal, cache: 'no-store', headers: {'Accept': 'application/vnd.github+json'}});
+    if (!response.ok) throw new Error('Release lookup failed');
+    const {version, links} = resolveInstallers(await response.json());
+    document.querySelector('#release-version').textContent = version;
+    let found = 0;
+    for (const button of buttons) {
+      const href = links[button.dataset.asset];
+      if (href) { button.href = href; found++; }
+      else fallback(button);
+    }
+    status.textContent = found === buttons.length ? status.dataset.ready : status.dataset.fallback;
+  } catch {
+    buttons.forEach(fallback);
+    status.textContent = status.dataset.fallback;
+  } finally { clearTimeout(timeout); }
+}
+
+if (typeof document !== 'undefined') {
+  const menu = document.querySelector('.menu-toggle');
+  const navigation = document.querySelector('#navigation');
+  menu?.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
+    navigation.classList.toggle('open', open);
+  });
+  navigation?.addEventListener('click', e => {
+    if (!e.target.closest('a')) return;
+    menu.setAttribute('aria-expanded', 'false');
+    navigation.classList.remove('open');
+  });
+  document.querySelector('.language select')?.addEventListener('change', e => {
+    if (['index.html', 'pt.html', 'es.html'].includes(e.target.value)) location.assign(e.target.value + location.hash);
+  });
+  const dialog = document.querySelector('#image-dialog');
+  let imageTrigger;
+  document.querySelectorAll('[data-zoom]').forEach(link => link.addEventListener('click', e => {
+    if (!dialog?.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    imageTrigger = link;
+    const source = link.querySelector('img');
+    const preview = dialog.querySelector('img');
+    preview.src = source.src;
+    preview.alt = source.alt;
+    dialog.querySelector('p').textContent = source.alt;
+    dialog.showModal();
+  }));
+  dialog?.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog?.addEventListener('close', () => imageTrigger?.focus({preventScroll: true}));
+  loadDownloads();
+}
