@@ -2,7 +2,7 @@
 
 The multilingual product website for [Oficina CAM](https://github.com/gitalexcampos/oficina-cam), a free, open-source CAM application for 3-axis CNC machining.
 
-**Website:** https://gitalexcampos.github.io/oficina-cam-website/
+**Website:** https://www.oficinacam.com/
 
 **Browser app:** https://gitalexcampos.github.io/oficina-cam/
 

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {content} from './content.mjs';
-const base='https://gitalexcampos.github.io/oficina-cam-website/';
+const base='https://www.oficinacam.com/';
 const app='https://gitalexcampos.github.io/oficina-cam/';
 const repo='https://github.com/gitalexcampos/oficina-cam';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
