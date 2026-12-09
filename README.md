@@ -39,3 +39,9 @@ English is served at `/`, Portuguese at `/pt.html`, and Spanish at `/es.html`. E
 ## License
 
 MIT. Contributions, translations, bug reports and reproducible machining examples are welcome in the [main application repository](https://github.com/gitalexcampos/oficina-cam).
+
+## Video walkthroughs and roadmap
+
+Each language page embeds its corresponding narrated YouTube walkthrough using the privacy-enhanced player, lazy loading, a responsive 16:9 frame, and a direct YouTube fallback link. Video IDs and translated copy live in `content.mjs`.
+
+The roadmap explicitly labels additional formats (including STEP), CAD integrations such as MitCad, and fourth-axis machining as planned, not currently available. No delivery dates are promised.
