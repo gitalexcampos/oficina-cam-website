@@ -87,3 +87,75 @@ Object.assign(content.es, {
     ]
   ]
 });
+
+Object.assign(content.en, {
+  "privacyEye": "LOCAL. PRIVATE. FREE.",
+  "privacyTitle": "Your work stays yours.",
+  "privacyLead": "Oficina CAM respects your privacy. CAM calculations run entirely on your computer, without monitoring how you use the app.",
+  "privacyCards": [
+    [
+      "Entirely local CAM",
+      "Toolpaths, material-removal simulation and G-code generation run on your own device. Your models and machining projects are not uploaded to an Oficina CAM server."
+    ],
+    [
+      "No usage tracking",
+      "The app has no usage analytics, telemetry or advertising trackers. No account is required, and Oficina CAM does not monitor your activity."
+    ],
+    [
+      "Free. Yours to keep.",
+      "No subscription, trial period or license expiration. Keep using the version you download. The MIT license lets you use, study, modify and share it under its terms."
+    ]
+  ],
+  "privacyConnectionsTitle": "Local processing is not the same as zero internet connections.",
+  "privacyConnections": "Loading the web app, checking or downloading desktop updates, and opening external links can contact hosting or service providers. This website also embeds YouTube videos and checks GitHub for downloads; those providers may process technical connection data under their own policies. If you enable MCP and connect an AI client, that client and its provider govern any data you choose to share with them. These connections are separate from the local CAM calculations.",
+  "privacyLink": "Privacy",
+  "micro": "No subscription. No account. No usage tracking. Your CAM calculations stay on your computer."
+});
+
+Object.assign(content.pt, {
+  "privacyEye": "LOCAL. PRIVADO. GRÁTIS.",
+  "privacyTitle": "O seu trabalho continua seu.",
+  "privacyLead": "O Oficina CAM respeita sua privacidade. Os cálculos CAM rodam inteiramente no seu computador, sem monitorar como você utiliza o app.",
+  "privacyCards": [
+    [
+      "CAM totalmente local",
+      "Percursos, simulação de remoção de material e geração de G-code são calculados no seu dispositivo. Seus modelos e projetos de usinagem não são enviados para um servidor do Oficina CAM."
+    ],
+    [
+      "Sem rastreamento de uso",
+      "O app não possui análise de uso, telemetria ou rastreadores de publicidade. Não exige conta, e o Oficina CAM não monitora sua atividade."
+    ],
+    [
+      "Grátis. Seu para sempre.",
+      "Sem assinatura, período de teste ou prazo de expiração da licença. Continue usando a versão que baixar. A licença MIT permite usar, estudar, modificar e compartilhar o programa conforme seus termos."
+    ]
+  ],
+  "privacyConnectionsTitle": "Processamento local não significa ausência de conexões com a internet.",
+  "privacyConnections": "Carregar o app web, consultar ou baixar atualizações desktop e abrir links externos pode conectar você a provedores de hospedagem ou serviços. Este site também incorpora vídeos do YouTube e consulta o GitHub para os downloads; esses provedores podem tratar dados técnicos da conexão conforme suas próprias políticas. Se você ativar o MCP e conectar um cliente de IA, os dados que decidir compartilhar com ele ficam sujeitos às regras desse cliente e de seu provedor. Essas conexões são separadas dos cálculos CAM locais.",
+  "privacyLink": "Privacidade",
+  "micro": "Sem assinatura. Sem conta. Sem rastreamento de uso. Os cálculos CAM ficam no seu computador."
+});
+
+Object.assign(content.es, {
+  "privacyEye": "LOCAL. PRIVADO. GRATIS.",
+  "privacyTitle": "Tu trabajo sigue siendo tuyo.",
+  "privacyLead": "Oficina CAM respeta tu privacidad. Los cálculos CAM se ejecutan íntegramente en tu equipo, sin vigilar cómo utilizas la aplicación.",
+  "privacyCards": [
+    [
+      "CAM totalmente local",
+      "Las trayectorias, la simulación de eliminación de material y la generación de código G se calculan en tu dispositivo. Tus modelos y proyectos no se suben a un servidor de Oficina CAM."
+    ],
+    [
+      "Sin seguimiento de uso",
+      "La aplicación no incluye análisis de uso, telemetría ni rastreadores publicitarios. No requiere una cuenta, y Oficina CAM no supervisa tu actividad."
+    ],
+    [
+      "Gratis. Tuyo para siempre.",
+      "Sin suscripción, período de prueba ni caducidad de la licencia. Sigue utilizando la versión que descargues. La licencia MIT permite usar, estudiar, modificar y compartir el programa según sus términos."
+    ]
+  ],
+  "privacyConnectionsTitle": "El procesamiento local no significa que no existan conexiones a internet.",
+  "privacyConnections": "Cargar la aplicación web, consultar o descargar actualizaciones de escritorio y abrir enlaces externos puede conectar con proveedores de alojamiento o servicios. Este sitio también incorpora vídeos de YouTube y consulta GitHub para las descargas; esos proveedores pueden tratar datos técnicos de conexión según sus propias políticas. Si activas MCP y conectas un cliente de IA, los datos que decidas compartir con él estarán sujetos a las políticas del cliente y de su proveedor. Estas conexiones son independientes de los cálculos CAM locales.",
+  "privacyLink": "Privacidad",
+  "micro": "Sin suscripción. Sin cuenta. Sin seguimiento de uso. Los cálculos CAM se quedan en tu equipo."
+});
