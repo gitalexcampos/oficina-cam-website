@@ -12,7 +12,7 @@ function release(version='v123.4.5') {
   })};
 }
 test('finds all six installers from the returned stable release without pinning a version',()=>{
-  for(const version of ['v0.88.0','v123.4.5','v200.0.0']) {
+  for(const version of ['v0.89.0','v123.4.5','v200.0.0']) {
     const result=resolveInstallers(release(version));
     assert.equal(result.version,version);
     assert.equal(Object.keys(result.links).length,6);
@@ -36,8 +36,8 @@ test('missing release assets use no guessed installer URL',()=>{
 });
 for(const [language,c] of Object.entries(content)) test(`${language}: complete localized page, SEO, images and latest-release fallback`,()=>{
   assert.deepEqual(Object.keys(c).sort(),Object.keys(content.en).sort());
-  assert.deepEqual(c.strategies.map(([id])=>id),['face','adaptive3d','profile2d','contours2d','parallel']);
-  assert.match(c.strategies[2][2],/STEP.*SolidCraft.*G2\/G3/);
+  assert.deepEqual(c.strategies.map(([id])=>id),['face','contours2d','adaptive2d','profile2d','adaptive3d','parallel','drilling']);
+  assert.match(c.strategies.find(([id])=>id==='profile2d')[2],/STEP.*SolidCraft.*G2\/G3/);
   assert.match(c.intro,/STL, STEP, IGES, OBJ/);
   assert.ok(!c.roadmapItems.flat().some(value=>value.includes('STEP')));
   assert.equal(c.features.length,10);
@@ -47,6 +47,9 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.equal((html.match(/data-asset=/g)||[]).length,6);
   assert.ok(!html.includes('/releases/download/'));
   assert.ok(html.includes('rel="canonical"'));
+  assert.ok(html.includes('id="whats-new"'));
+  assert.ok(html.includes('html#novidades-089'));
+  for (const path of ['adaptive2d.jpg','drilling.jpg']) assert.ok(html.includes(`src="${path}"`));
   assert.equal((html.match(/hreflang="x-default"/g)||[]).length,1);
   assert.ok(!html.includes('undefined'));
   const structured=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
