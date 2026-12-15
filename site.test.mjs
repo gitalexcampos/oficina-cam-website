@@ -12,7 +12,7 @@ function release(version='v123.4.5') {
   })};
 }
 test('finds all six installers from the returned stable release without pinning a version',()=>{
-  for(const version of ['v0.89.0','v123.4.5','v200.0.0']) {
+  for(const version of ['v0.90.0','v123.4.5','v200.0.0']) {
     const result=resolveInstallers(release(version));
     assert.equal(result.version,version);
     assert.equal(Object.keys(result.links).length,6);
@@ -48,7 +48,7 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.ok(!html.includes('/releases/download/'));
   assert.ok(html.includes('rel="canonical"'));
   assert.ok(html.includes('id="whats-new"'));
-  assert.ok(html.includes('html#novidades-089'));
+  assert.ok(html.includes('/releases/tag/v0.90.0'));
   for (const path of ['adaptive2d.jpg','drilling.jpg']) assert.ok(html.includes(`src="${path}"`));
   assert.equal((html.match(/hreflang="x-default"/g)||[]).length,1);
   assert.ok(!html.includes('undefined'));
