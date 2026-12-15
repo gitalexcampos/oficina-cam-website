@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {gallery090} from './gallery-090.mjs';
 import {content} from './content.mjs';
 import {resolveInstallers} from './site.js';
 
@@ -49,7 +50,10 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.ok(html.includes('rel="canonical"'));
   assert.ok(html.includes('id="whats-new"'));
   assert.ok(html.includes('/releases/tag/v0.90.0'));
-  for (const path of ['adaptive2d.jpg','drilling.jpg']) assert.ok(html.includes(`src="${path}"`));
+  const strategyIds=[...c.strategies,...gallery090[language].newOps].map(([id])=>id);
+  assert.equal(strategyIds.length,12);
+  for (const id of ['hero','workspace','simulation',...strategyIds]) assert.ok(html.includes(`src="screenshots/${id}-${language}.jpg"`));
+  for (const [title] of gallery090[language].plans) assert.ok(html.includes(title));
   assert.equal((html.match(/hreflang="x-default"/g)||[]).length,1);
   assert.ok(!html.includes('undefined'));
   const structured=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
