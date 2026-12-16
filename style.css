@@ -12,3 +12,12 @@
 .release-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .release-guide{margin-top:24px;gap:22px}
 @media(max-width:680px){.release-grid{grid-template-columns:1fr}}
+
+.guide-languages{margin:32px 0 22px;padding:24px 0;border-block:1px solid #b9ced7}
+.guide-languages h3{margin:0 0 14px;font-size:1.1rem}
+.guide-languages div{display:flex;gap:10px;flex-wrap:wrap}
+.guide-languages a{border-radius:7px;padding:10px 16px;background:#fff;color:#164862;font-weight:700;border:1px solid #adcad8;text-decoration:none}
+.guide-languages a:hover,.guide-languages a:focus-visible{background:#164862;color:white}
+.previous-release summary{font-weight:700;cursor:pointer}
+.previous-release p{margin:12px 0}
+#whats-new .release-guide{flex-wrap:wrap}

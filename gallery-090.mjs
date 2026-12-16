@@ -6,10 +6,6 @@ export const gallery090 = {
     "photos": "Actual application screenshots in English.",
     "plans": [
       [
-        "3D Adaptive Clearing",
-        "A dedicated 3D adaptive strategy with cutter engagement control."
-      ],
-      [
         "MitCad integration",
         "Connect MitCad models to machining projects."
       ]
@@ -60,10 +56,6 @@ export const gallery090 = {
     "photos": "Capturas reais do aplicativo em português.",
     "plans": [
       [
-        "Desbaste Adaptativo 3D",
-        "Estratégia adaptativa 3D com controle de carga da fresa."
-      ],
-      [
         "Integração com MitCad",
         "Vincular modelos do MitCad aos projetos de usinagem."
       ]
@@ -113,10 +105,6 @@ export const gallery090 = {
     "label": "Área de trabajo de Oficina CAM",
     "photos": "Capturas reales de la aplicación en español.",
     "plans": [
-      [
-        "Desbaste Adaptativo 3D",
-        "Estrategia adaptativa 3D con control de carga de la fresa."
-      ],
       [
         "Integración con MitCad",
         "Vincular modelos de MitCad a proyectos de mecanizado."
