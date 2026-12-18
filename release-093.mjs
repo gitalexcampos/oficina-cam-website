@@ -2,7 +2,9 @@ export const release093 = {
   "en": {
     "heroAlt": "Continuous rotary finishing of a wooden handle in Oficina CAM",
     "heroCaption": "Continuous rotary finishing · Wooden handle",
-    "crossAlt": "Simulated machining of a cross in relief in Oficina CAM",
+    "crossAlt": "A cutter follows the relief of a walnut cross in a three-axis simulation",
+    "playClip": "Play animation",
+    "stopClip": "Stop animation",
     "indexAlt": "3D Parallel toolpath at A90° with 22 mm of stock reserved at each end of the handle",
     "toolpathAlt": "V-Carve toolpaths for a rosette in the 3-axis workspace",
     "title": "Four-axis machining in Oficina CAM",
@@ -48,7 +50,9 @@ export const release093 = {
   "pt": {
     "heroAlt": "Acabamento rotativo contínuo de um cabo de madeira no Oficina CAM",
     "heroCaption": "Acabamento rotativo contínuo · Cabo de madeira",
-    "crossAlt": "Simulação da usinagem de uma cruz em relevo no Oficina CAM",
+    "crossAlt": "A fresa acompanha o relevo de uma cruz de nogueira na simulação em três eixos",
+    "playClip": "Reproduzir animação",
+    "stopClip": "Parar animação",
     "indexAlt": "Percurso Paralelo 3D com o eixo A a 90° e reservas de 22 mm em cada ponta do cabo",
     "toolpathAlt": "Percursos de Entalhe em V de uma roseta no modo de 3 eixos",
     "title": "Quatro eixos no Oficina CAM",
@@ -94,7 +98,9 @@ export const release093 = {
   "es": {
     "heroAlt": "Acabado rotativo continuo de un mango de madera en Oficina CAM",
     "heroCaption": "Acabado rotativo continuo · Mango de madera",
-    "crossAlt": "Simulación del mecanizado de una cruz en relieve en Oficina CAM",
+    "crossAlt": "La fresa sigue el relieve de una cruz de nogal en la simulación de tres ejes",
+    "playClip": "Reproducir animación",
+    "stopClip": "Detener animación",
     "indexAlt": "Trayectoria Paralelo 3D con el eje A a 90° y reservas de 22 mm en cada extremo del mango",
     "toolpathAlt": "Trayectorias de tallado en V de una roseta en el modo de 3 ejes",
     "title": "Cuatro ejes en Oficina CAM",

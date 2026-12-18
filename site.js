@@ -61,6 +61,43 @@ async function loadDownloads() {
   } finally { clearTimeout(timeout); }
 }
 
+function initClip(clip, dialog, preview) {
+  const clipLink = clip.querySelector('a');
+  const frame = clipLink.querySelector('img');
+  const poster = frame.src;
+  const toggle = clip.querySelector('button');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let play = !reducedMotion.matches;
+  let visible = !('IntersectionObserver' in window);
+
+  // GIFs have no native pause control. Restore the poster while stopped,
+  // and play only one copy when the user enlarges the simulation.
+  function update() {
+    const moving = play && !document.hidden;
+    const src = moving && visible && !dialog.open ? clipLink.href : poster;
+    if (frame.src !== src) frame.src = src;
+    if (dialog.contains(toggle)) preview.src = moving ? clipLink.href : poster;
+    toggle.title = toggle.textContent = play ? toggle.dataset.stop : toggle.dataset.play;
+    toggle.toggleAttribute('data-playing', play);
+  }
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => { play = !play; update(); });
+  reducedMotion.addEventListener('change', () => { play = !reducedMotion.matches; update(); });
+  document.addEventListener('visibilitychange', update);
+  if (!visible) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(clip);
+  }
+  update();
+  return trigger => {
+    const parent = trigger === clipLink ? dialog : clip;
+    if (toggle.parentNode !== parent) parent.append(toggle);
+    update();
+  };
+}
+
 if (typeof document !== 'undefined') {
   const menu = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('#navigation');
@@ -78,21 +115,28 @@ if (typeof document !== 'undefined') {
     if (['index.html', 'pt.html', 'es.html'].includes(e.target.value)) location.assign(e.target.value + location.hash);
   });
   const dialog = document.querySelector('#image-dialog');
+  const preview = dialog.querySelector('img');
+  const clip = document.querySelector('.machining-clip');
+  const syncClip = clip && initClip(clip, dialog, preview);
   let imageTrigger;
   document.querySelectorAll('[data-zoom]').forEach(link => link.addEventListener('click', e => {
     if (!dialog?.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     imageTrigger = link;
     const source = link.querySelector('img');
-    const preview = dialog.querySelector('img');
     preview.src = source.src;
     preview.alt = source.alt;
     dialog.querySelector('p').textContent = source.alt;
     dialog.showModal();
+    syncClip?.(link);
   }));
   dialog?.querySelector('button').addEventListener('click', () => dialog.close());
   dialog?.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  dialog?.addEventListener('close', () => imageTrigger?.focus({preventScroll: true}));
+  dialog?.addEventListener('close', () => {
+    syncClip?.();
+    preview.removeAttribute('src');
+    imageTrigger?.focus({preventScroll: true});
+  });
   // A link to the controller list must also reveal the collapsed answer.
   const showControllers = () => {
     if (location.hash === '#controllers') document.getElementById('controllers').open = true;

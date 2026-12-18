@@ -13,12 +13,12 @@ for(const [key,c] of Object.entries(content)){
  const url=base+(key==='en'?'':c.file),manual=app+(key==='pt'?'manual.html':`manual-${key}.html`);
  const update=release093[key],gallery=gallery090[key];
  const screenshot=name=>'screenshots/'+name+'-'+key+'.webp';
- const heroFile=screenshot('rotary-finish'),workspaceFile=screenshot('cross-machining'),indexFile=screenshot('indexed-machining'),simulationFile=screenshot('toolpath');
+ const heroFile=screenshot('rotary-finish'),workspaceFile='screenshots/cross-walnut-xyz.webp',indexFile=screenshot('indexed-machining'),simulationFile=screenshot('toolpath');
  const strategies=[...c.strategies,...gallery.newOps].map(([id,title,description,tag])=>
    [id,title,({adaptive2d:release091[key].adaptive,adaptive3d:release091[key].rough})[id]??description,tag]);
  const btn=(label,href,cls='primary')=>`<a class="button ${cls}" href="${href}">${label}</a>`;
  const image=(src,alt,cls='')=>`<a class="image-link ${cls}" href="${src}" data-zoom aria-label="${esc(c.zoom+': '+alt)}"><img src="${src}" alt="${esc(alt)}" loading="lazy" width="1280" height="720"><span class="expand" aria-hidden="true">⤢</span></a>`;
- const screen=(src,alt,priority=false)=>`<a class="image-link screen" href="${src}" data-zoom aria-label="${esc(c.zoom+' · '+alt)}"><img src="${src}" alt="${esc(alt)}" ${priority?'fetchpriority="high"':'loading="lazy"'} width="1600" height="1000"><span class="expand" aria-hidden="true">⤢</span></a>`;
+ const screen=(src,alt,priority=false,href=src)=>`<a class="image-link screen" href="${href}" data-zoom aria-label="${esc(c.zoom+' · '+alt)}"><img src="${src}" alt="${esc(alt)}" ${priority?'fetchpriority="high"':'loading="lazy"'} ${src===workspaceFile?'width="1280" height="800"':'width="1600" height="1000"'}><span class="expand" aria-hidden="true">⤢</span></a>`;
  const assetButton=(id,label)=>`<a class="installer" data-asset="${id}" href="${repo}/releases/latest"><span>${label}</span><span class="filetype">${c.download}</span></a>`;
  const schema={'@context':'https://schema.org','@graph':[{'@type':'SoftwareApplication',name:'Oficina CAM',applicationCategory:'DesignApplication',operatingSystem:'Web browser, Windows, macOS, Linux',description:c.description,url:app,downloadUrl:repo+'/releases/latest',isAccessibleForFree:true,license:repo+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:[update.indexed,...[...update.operations,...c.features].map(x=>x[0])],screenshot:[heroFile,workspaceFile,indexFile,simulationFile].map(file=>base+file),softwareVersion:'0.93.0',inLanguage:['en','pt-BR','es','de','it','fr','ru'],author:{'@type':'Person',name:'Alex Campos'}},{'@type':'WebPage',name:c.title,url,inLanguage:c.lang,description:c.description},{'@type':'FAQPage',mainEntity:c.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
  const html=`<!doctype html>
@@ -41,7 +41,10 @@ for(const [key,c] of Object.entries(content)){
 <section class="section workspace-section" id="cross">
  <div class="shell">
   <div class="section-heading"><div><p class="eyebrow">${c.flowEye}</p><h2>${c.flowTitle}</h2></div><p>${c.flowText}</p></div>
-  ${screen(workspaceFile,update.crossAlt)}
+  <div class="machining-clip">
+   ${screen(workspaceFile,update.crossAlt,false,'screenshots/cross-walnut-xyz.gif')}
+   <button type="button" class="clip-toggle" hidden data-play="${esc(update.playClip)}" data-stop="${esc(update.stopClip)}"></button>
+  </div>
   <div class="workflow">${c.workflow.map(([t,d],i)=>`<article><span class="workflow-symbol" aria-hidden="true">0${i+1}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
  </div>
 </section>

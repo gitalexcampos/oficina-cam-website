@@ -45,6 +45,12 @@ test('assets must name the release exactly even when hosted under the right tag'
 test('missing release assets use no guessed installer URL',()=>{
   assert.deepEqual(resolveInstallers({...release(),assets:[]}).links,{});
 });
+test('the cross animation has a matching 16:10 frame and loops',()=>{
+  const gif=fs.readFileSync(new URL('screenshots/cross-walnut-xyz.gif', import.meta.url));
+  assert.equal(gif.toString('ascii',0,6),'GIF89a');
+  assert.equal(gif.readUInt16LE(6)*5,gif.readUInt16LE(8)*8);
+  assert.ok(gif.includes('NETSCAPE2.0'));
+});
 for(const [language,c] of Object.entries(content)) test(`${language}: complete localized page, SEO, images and latest-release fallback`,()=>{
   assert.deepEqual(Object.keys(c).sort(),Object.keys(content.en).sort());
   assert.deepEqual(c.strategies.map(([id])=>id),['face','contours2d','adaptive2d','profile2d','adaptive3d','parallel','drilling']);
@@ -77,7 +83,15 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   for(const link of ['#downloads','#controllers','#whats-new','#demo'])assert.ok(html.includes('href="'+link+'"'));
   for(const controller of ['Mach3','Mach4','GRBL 1.1','LinuxCNC','DDCS 3.1','DDCS 4.1','DDCS Expert','FluidNC'])assert.ok(html.includes(controller));
   const featured=[...html.matchAll(/<img src="(screenshots\/[^"]+\.webp)"/g)].map(m=>m[1]);
-  assert.deepEqual(featured,['rotary-finish','cross-machining','indexed-machining','toolpath'].map(id=>'screenshots/'+id+'-'+language+'.webp'));
+  const localized=id=>'screenshots/'+id+'-'+language+'.webp';
+  assert.deepEqual(featured,[localized('rotary-finish'),'screenshots/cross-walnut-xyz.webp',localized('indexed-machining'),localized('toolpath')]);
+  const cross=html.split('id="cross"')[1].split('</section>')[0];
+  assert.match(cross,/3[- ](?:axis|eixos|ejes)/i);
+  assert.match(cross,/walnut|nogueira|nogal/i);
+  assert.ok(cross.includes(update.crossAlt));
+  assert.ok(cross.includes('href="screenshots/cross-walnut-xyz.gif"'));
+  assert.ok(cross.includes('data-play="'+update.playClip+'" data-stop="'+update.stopClip+'"'));
+  assert.doesNotMatch(html,/cross-machining-|<img[^>]+src="[^"]+\.gif"/);
   for(const image of featured){
     const bytes=fs.readFileSync(new URL(image,import.meta.url));
     assert.equal(bytes.toString('ascii',8,12),'WEBP');
@@ -93,7 +107,7 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.deepEqual(software.screenshot,featured.map(file=>'https://www.oficinacam.com/'+file));
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   for(const [,target] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(target),target);
-  for(const [,path] of html.matchAll(/(?:src|href)="([^"#:]+\.(?:webp|jpg|png|svg|css|js|html))"/g)) {
+  for(const [,path] of html.matchAll(/(?:src|href)="([^"#:]+\.(?:gif|webp|jpg|png|svg|css|js|html))"/g)) {
     if(path.startsWith('http')) continue;
     assert.ok(fs.existsSync(new URL(path,import.meta.url)),path);
   }
