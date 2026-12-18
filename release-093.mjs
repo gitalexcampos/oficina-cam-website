@@ -1,8 +1,9 @@
 export const release093 = {
   "en": {
-    "heroAlt": "Continuous rotary finishing of a wooden handle in Oficina CAM",
-    "heroCaption": "Continuous rotary finishing · Wooden handle",
-    "crossAlt": "A cutter follows the relief of a walnut cross in a three-axis simulation",
+    "heroAlt": "A wooden handle turns as the cutter follows a spiral in the Oficina CAM 4-axis simulation at 50×",
+    "heroCaption": "Continuous rotary finishing · 4 axes · 50×",
+    "crossAlt": "The cutter follows the relief of a walnut cross in the Oficina CAM 3-axis simulation at 200×",
+    "crossCaption": "3D Parallel · 3 axes · 200×",
     "playClip": "Play animation",
     "stopClip": "Stop animation",
     "indexAlt": "3D Parallel toolpath at A90° with 22 mm of stock reserved at each end of the handle",
@@ -48,9 +49,10 @@ export const release093 = {
     "experimental": "Experimental"
   },
   "pt": {
-    "heroAlt": "Acabamento rotativo contínuo de um cabo de madeira no Oficina CAM",
-    "heroCaption": "Acabamento rotativo contínuo · Cabo de madeira",
-    "crossAlt": "A fresa acompanha o relevo de uma cruz de nogueira na simulação em três eixos",
+    "heroAlt": "O cabo de madeira gira enquanto a fresa percorre uma espiral na simulação de 4 eixos do Oficina CAM a 50×",
+    "heroCaption": "Acabamento rotativo contínuo · 4 eixos · 50×",
+    "crossAlt": "A fresa acompanha o relevo de uma cruz de nogueira na simulação de 3 eixos do Oficina CAM a 200×",
+    "crossCaption": "Paralelo 3D · 3 eixos · 200×",
     "playClip": "Reproduzir animação",
     "stopClip": "Parar animação",
     "indexAlt": "Percurso Paralelo 3D com o eixo A a 90° e reservas de 22 mm em cada ponta do cabo",
@@ -96,9 +98,10 @@ export const release093 = {
     "experimental": "Experimental"
   },
   "es": {
-    "heroAlt": "Acabado rotativo continuo de un mango de madera en Oficina CAM",
-    "heroCaption": "Acabado rotativo continuo · Mango de madera",
-    "crossAlt": "La fresa sigue el relieve de una cruz de nogal en la simulación de tres ejes",
+    "heroAlt": "El mango de madera gira mientras la fresa recorre una espiral en la simulación de 4 ejes de Oficina CAM a 50×",
+    "heroCaption": "Acabado rotativo continuo · 4 ejes · 50×",
+    "crossAlt": "La fresa sigue el relieve de una cruz de nogal en la simulación de 3 ejes de Oficina CAM a 200×",
+    "crossCaption": "Paralelo 3D · 3 ejes · 200×",
     "playClip": "Reproducir animación",
     "stopClip": "Detener animación",
     "indexAlt": "Trayectoria Paralelo 3D con el eje A a 90° y reservas de 22 mm en cada extremo del mango",

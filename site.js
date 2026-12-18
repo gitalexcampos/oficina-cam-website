@@ -66,6 +66,7 @@ function initClip(clip, dialog, preview) {
   const frame = clipLink.querySelector('img');
   const poster = frame.src;
   const toggle = clip.querySelector('button');
+  const caption = toggle.parentNode;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let play = !reducedMotion.matches;
   let visible = !('IntersectionObserver' in window);
@@ -76,7 +77,10 @@ function initClip(clip, dialog, preview) {
     const moving = play && !document.hidden;
     const src = moving && visible && !dialog.open ? clipLink.href : poster;
     if (frame.src !== src) frame.src = src;
-    if (dialog.contains(toggle)) preview.src = moving ? clipLink.href : poster;
+    if (dialog.contains(toggle)) {
+      const enlarged = moving ? clipLink.href : poster;
+      if (preview.src !== enlarged) preview.src = enlarged;
+    }
     toggle.title = toggle.textContent = play ? toggle.dataset.stop : toggle.dataset.play;
     toggle.toggleAttribute('data-playing', play);
   }
@@ -88,11 +92,11 @@ function initClip(clip, dialog, preview) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       update();
-    }).observe(clip);
+    }).observe(frame);
   }
   update();
   return trigger => {
-    const parent = trigger === clipLink ? dialog : clip;
+    const parent = trigger === clipLink ? dialog : caption;
     if (toggle.parentNode !== parent) parent.append(toggle);
     update();
   };
@@ -116,8 +120,7 @@ if (typeof document !== 'undefined') {
   });
   const dialog = document.querySelector('#image-dialog');
   const preview = dialog.querySelector('img');
-  const clip = document.querySelector('.machining-clip');
-  const syncClip = clip && initClip(clip, dialog, preview);
+  const clips = Array.from(document.querySelectorAll('.machining-clip'), clip => initClip(clip, dialog, preview));
   let imageTrigger;
   document.querySelectorAll('[data-zoom]').forEach(link => link.addEventListener('click', e => {
     if (!dialog?.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -128,12 +131,12 @@ if (typeof document !== 'undefined') {
     preview.alt = source.alt;
     dialog.querySelector('p').textContent = source.alt;
     dialog.showModal();
-    syncClip?.(link);
+    clips.forEach(sync => sync(link));
   }));
   dialog?.querySelector('button').addEventListener('click', () => dialog.close());
   dialog?.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   dialog?.addEventListener('close', () => {
-    syncClip?.();
+    clips.forEach(sync => sync());
     preview.removeAttribute('src');
     imageTrigger?.focus({preventScroll: true});
   });
