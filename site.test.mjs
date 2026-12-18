@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {release093} from './release-093.mjs';
 import {gallery090} from './gallery-090.mjs';
 import {content} from './content.mjs';
 import {resolveInstallers} from './site.js';
@@ -13,7 +14,7 @@ function release(version='v123.4.5') {
   })};
 }
 test('finds all six installers from the returned stable release without pinning a version',()=>{
-  for(const version of ['v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
+  for(const version of ['v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
     const result=resolveInstallers(release(version));
     assert.equal(result.version,version);
     assert.equal(Object.keys(result.links).length,6);
@@ -32,6 +33,15 @@ test('does not use signatures, stale versions, foreign hosts or prereleases',()=
   assert.throws(()=>resolveInstallers({...r,prerelease:true}));
   assert.throws(()=>resolveInstallers({...r,draft:true}));
 });
+test('assets must name the release exactly even when hosted under the right tag',()=>{
+  const r=release('v0.93.0');
+  for(const item of r.assets){
+    item.name=item.name.replace('0.93.0','0.92.0');
+    item.browser_download_url=item.browser_download_url.replace('_0.93.0_', '_0.92.0_');
+  }
+  assert.deepEqual(resolveInstallers(r).links,{});
+  assert.throws(()=>resolveInstallers(release('v0.93.0-rc.1')));
+});
 test('missing release assets use no guessed installer URL',()=>{
   assert.deepEqual(resolveInstallers({...release(),assets:[]}).links,{});
 });
@@ -39,8 +49,9 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.deepEqual(Object.keys(c).sort(),Object.keys(content.en).sort());
   assert.deepEqual(c.strategies.map(([id])=>id),['face','contours2d','adaptive2d','profile2d','adaptive3d','parallel','drilling']);
   assert.match(c.strategies.find(([id])=>id==='profile2d')[2],/STEP.*SolidCraft.*G2\/G3/);
-  assert.match(c.intro,/STL, STEP, IGES, OBJ/);
-  assert.ok(!c.roadmapItems.flat().some(value=>value.includes('STEP')));
+  assert.match(c.webCardText,/STL, STEP, IGES, OBJ, DXF, SVG, PNG/);
+  const update=release093[language];
+  assert.deepEqual(Object.keys(update).sort(),Object.keys(release093.en).sort());
   assert.equal(c.features.length,10);
   const html=fs.readFileSync(new URL(c.file,import.meta.url),'utf8');
   assert.ok(html.includes(`<html lang="${c.lang}">`));
@@ -50,20 +61,39 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.ok(html.includes('rel="canonical"'));
   assert.ok(html.includes('id="whats-new"'));
   assert.ok(html.includes('/releases/tag/v0.90.0'));
-  assert.ok(html.includes('/releases/tag/v0.91.0') && html.includes('#novidades-091'));
+  for(const version of ['0.93.0','0.92.0','0.91.0'])assert.ok(html.includes('/releases/tag/v'+version));
+  assert.doesNotMatch(html,/#novidades-0\d+/);
   for(const code of ['pt','en','es','de','it','fr'])assert.ok(html.includes('https://app.oficinacam.com/manual'+(code==='pt'?'':'-'+code)+'.html"'));
   assert.doesNotMatch(html.split('id="roadmap"')[1].split('</section>')[0],/3D Adaptive Clearing|Desbaste Adaptativo 3D/i);
   const strategyIds=[...c.strategies,...gallery090[language].newOps].map(([id])=>id);
   assert.equal(strategyIds.length,12);
-  for (const id of ['hero','workspace','simulation',...strategyIds]) assert.ok(html.includes(`src="screenshots/${id}-${language}.jpg"`));
-  for (const [title] of gallery090[language].plans) assert.ok(html.includes(title));
+  for (const id of strategyIds) assert.ok(html.includes(`src="screenshots/${id}-${language}.jpg"`));
+  for(const [title,description] of update.operations)assert.ok(html.includes(title)&&html.includes(description));
+  const roadmap=html.split('id="roadmap"')[1].split('</section>')[0];
+  assert.ok(roadmap.includes(c.roadmapText));
+  assert.doesNotMatch(roadmap,/MitCad|[4] (eixos|ejes)|fourth.axis/i);
+  assert.match(roadmap,/short term|curto prazo|corto plazo/);
+  assert.equal(update.operations.length,5);
+  for(const link of ['#downloads','#controllers','#whats-new','#demo'])assert.ok(html.includes('href="'+link+'"'));
+  for(const controller of ['Mach3','Mach4','GRBL 1.1','LinuxCNC','DDCS 3.1','DDCS 4.1','DDCS Expert','FluidNC'])assert.ok(html.includes(controller));
+  const featured=[...html.matchAll(/<img src="(screenshots\/[^"]+\.webp)"/g)].map(m=>m[1]);
+  assert.deepEqual(featured,['rotary-finish','cross-machining','indexed-machining','toolpath'].map(id=>'screenshots/'+id+'-'+language+'.webp'));
+  for(const image of featured){
+    const bytes=fs.readFileSync(new URL(image,import.meta.url));
+    assert.equal(bytes.toString('ascii',8,12),'WEBP');
+    assert.ok(bytes.length<900000,image+' is too large');
+  }
   assert.equal((html.match(/hreflang="x-default"/g)||[]).length,1);
   assert.ok(!html.includes('undefined'));
   const structured=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-  assert.equal(structured['@graph'][0].offers.price,'0');
+  const software=structured['@graph'][0];
+  assert.equal(software.offers.price,'0');
+  assert.equal(software.softwareVersion,'0.93.0');
+  assert.equal(software.inLanguage.length,7);
+  assert.deepEqual(software.screenshot,featured.map(file=>'https://www.oficinacam.com/'+file));
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   for(const [,target] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(target),target);
-  for(const [,path] of html.matchAll(/(?:src|href)="([^"#:]+\.(?:jpg|png|svg|css|js|html))"/g)) {
+  for(const [,path] of html.matchAll(/(?:src|href)="([^"#:]+\.(?:webp|jpg|png|svg|css|js|html))"/g)) {
     if(path.startsWith('http')) continue;
     assert.ok(fs.existsSync(new URL(path,import.meta.url)),path);
   }

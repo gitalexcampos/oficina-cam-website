@@ -1,15 +1,5 @@
 export const gallery090 = {
   "en": {
-    "count": "12 CNC OPERATIONS",
-    "caption": "Toolpaths calculated and captured in Oficina CAM 0.90",
-    "label": "Actual Oficina CAM workspace",
-    "photos": "Actual application screenshots in English.",
-    "plans": [
-      [
-        "MitCad integration",
-        "Connect MitCad models to machining projects."
-      ]
-    ],
     "tags": [
       "Experimental",
       "Engraving",
@@ -50,16 +40,6 @@ export const gallery090 = {
     ]
   },
   "pt": {
-    "count": "12 OPERAÇÕES CNC",
-    "caption": "Percursos calculados e capturados no Oficina CAM 0.90",
-    "label": "Área de trabalho do Oficina CAM",
-    "photos": "Capturas reais do aplicativo em português.",
-    "plans": [
-      [
-        "Integração com MitCad",
-        "Vincular modelos do MitCad aos projetos de usinagem."
-      ]
-    ],
     "tags": [
       "Experimental",
       "Gravação",
@@ -100,16 +80,6 @@ export const gallery090 = {
     ]
   },
   "es": {
-    "count": "12 OPERACIONES CNC",
-    "caption": "Trayectorias calculadas y capturadas en Oficina CAM 0.90",
-    "label": "Área de trabajo de Oficina CAM",
-    "photos": "Capturas reales de la aplicación en español.",
-    "plans": [
-      [
-        "Integración con MitCad",
-        "Vincular modelos de MitCad a proyectos de mecanizado."
-      ]
-    ],
     "tags": [
       "Experimental",
       "Grabado",

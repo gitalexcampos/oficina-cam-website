@@ -2,12 +2,12 @@ export const RELEASE_PAGE = 'https://github.com/gitalexcampos/oficina-cam/releas
 export const RELEASE_API = 'https://api.github.com/repos/gitalexcampos/oficina-cam/releases/latest';
 
 const formats = {
-  'windows-exe': /_windows-x64\.exe$/i,
-  'windows-msi': /_windows-x64\.msi$/i,
-  'mac-arm': /_macos-arm64\.dmg$/i,
-  'mac-intel': /_macos-x64\.dmg$/i,
-  'linux-appimage': /_linux-x64\.AppImage$/i,
-  'linux-deb': /_linux-x64\.deb$/i,
+  'windows-exe': 'windows-x64.exe',
+  'windows-msi': 'windows-x64.msi',
+  'mac-arm': 'macos-arm64.dmg',
+  'mac-intel': 'macos-x64.dmg',
+  'linux-appimage': 'linux-x64.AppImage',
+  'linux-deb': 'linux-x64.deb',
 };
 
 // Resolve only installers in the current stable release. Never retain a previous
@@ -16,9 +16,11 @@ export function resolveInstallers(release) {
   if (!release || release.draft || release.prerelease || !Array.isArray(release.assets) || typeof release.tag_name !== 'string') {
     throw new Error('Invalid stable release');
   }
+  if (!/^v\d+\.\d+\.\d+$/.test(release.tag_name)) throw new Error('Invalid stable tag');
+  const prefixName = 'Oficina-CAM_' + release.tag_name.slice(1) + '_';
   const links = {};
-  for (const [platform, pattern] of Object.entries(formats)) {
-    const asset = release.assets.find(a => typeof a.name === 'string' && pattern.test(a.name));
+  for (const [platform, suffix] of Object.entries(formats)) {
+    const asset = release.assets.find(a => a?.name === prefixName + suffix);
     if (!asset) continue;
     try {
       const url = new URL(asset.browser_download_url);
@@ -91,5 +93,14 @@ if (typeof document !== 'undefined') {
   dialog?.querySelector('button').addEventListener('click', () => dialog.close());
   dialog?.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   dialog?.addEventListener('close', () => imageTrigger?.focus({preventScroll: true}));
+  // A link to the controller list must also reveal the collapsed answer.
+  const showControllers = () => {
+    if (location.hash === '#controllers') document.getElementById('controllers').open = true;
+  };
+  showControllers();
+  window.addEventListener('hashchange', showControllers);
+  document.querySelector('a[href="#controllers"]')?.addEventListener('click', () => {
+    document.getElementById('controllers').open = true;
+  });
   loadDownloads();
 }
