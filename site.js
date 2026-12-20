@@ -146,8 +146,10 @@ if (typeof document !== 'undefined') {
   };
   showControllers();
   window.addEventListener('hashchange', showControllers);
-  document.querySelector('a[href="#controllers"]')?.addEventListener('click', () => {
-    document.getElementById('controllers').open = true;
-  });
+  for (const link of document.querySelectorAll('a[href="#controllers"]')) {
+    link.addEventListener('click', () => {
+      document.getElementById('controllers').open = true;
+    });
+  }
   loadDownloads();
 }

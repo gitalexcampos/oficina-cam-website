@@ -107,3 +107,12 @@ dialog:has(.clip-toggle) img{width:calc(77vh * 8 / 5);aspect-ratio:8/5}
  .workflow{grid-template-columns:1fr}
  .hero .actions .button{font-size:.82rem;padding-inline:10px}
 }
+/* Let translated download labels wrap without widening the grid on tablets. */
+@media(min-width:551px) and (max-width:1024px){
+ .download-grid .installer{flex-wrap:wrap}
+ .download-grid article{min-width:0;padding-inline:17px}
+ .download-grid .installer>span{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+@media(min-width:551px) and (max-width:720px){
+ .download-grid{grid-template-columns:1fr}
+}

@@ -1,4 +1,7 @@
 import fs from 'node:fs';
+import {release095,render095} from './release-095.mjs';
+import {guides} from './ebook-content.mjs';
+import {guideLink, promo, renderGuide, guideSitemap} from './ebook.mjs';
 import {content} from './content.mjs';
 import {gallery090} from './gallery-090.mjs';
 import {release093} from './release-093.mjs';
@@ -26,24 +29,26 @@ for(const [key,c] of Object.entries(content)){
    </figcaption>
   </figure>`;
  const assetButton=(id,label)=>`<a class="installer" data-asset="${id}" href="${repo}/releases/latest"><span>${label}</span><span class="filetype">${c.download}</span></a>`;
- const schema={'@context':'https://schema.org','@graph':[{'@type':'SoftwareApplication',name:'Oficina CAM',applicationCategory:'DesignApplication',operatingSystem:'Web browser, Windows, macOS, Linux',description:c.description,url:app,downloadUrl:repo+'/releases/latest',isAccessibleForFree:true,license:repo+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:[update.indexed,...[...update.operations,...c.features].map(x=>x[0])],screenshot:[heroFile,workspaceFile,indexFile,simulationFile].map(file=>base+file),softwareVersion:'0.93.0',inLanguage:['en','pt-BR','es','de','it','fr','ru'],author:{'@type':'Person',name:'Alex Campos'}},{'@type':'WebPage',name:c.title,url,inLanguage:c.lang,description:c.description},{'@type':'FAQPage',mainEntity:c.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
+ const schema={'@context':'https://schema.org','@graph':[{'@type':'SoftwareApplication',name:'Oficina CAM',applicationCategory:'DesignApplication',operatingSystem:'Web browser, Windows, macOS, Linux',description:c.description,url:app,downloadUrl:repo+'/releases/latest',isAccessibleForFree:true,license:repo+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:[update.indexed,...[...release095[key].features,...update.operations,...c.features].map(x=>x[0])],screenshot:[heroFile,workspaceFile,indexFile,simulationFile].map(file=>base+file),softwareVersion:'0.95.0',inLanguage:['en','pt-BR','es','de','it','fr','ru'],author:{'@type':'Person',name:'Alex Campos'}},{'@type':'WebPage',name:c.title,url,inLanguage:c.lang,description:c.description},{'@type':'FAQPage',mainEntity:c.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
  const html=`<!doctype html>
-<html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}"><meta name="theme-color" content="#101b23"><meta name="robots" content="index,follow"><link rel="canonical" href="${url}">${Object.entries(content).map(([k,v])=>`<link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:type" content="website"><meta property="og:site_name" content="Oficina CAM"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${c.lang.replace('-','_')}"><meta property="og:image" content="${base}${heroFile}"><meta property="og:image:alt" content="${esc(update.heroAlt)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script type="module" src="site.js"></script></head>
+<html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}"><meta name="theme-color" content="#101b23"><meta name="robots" content="index,follow"><link rel="canonical" href="${url}">${Object.entries(content).map(([k,v])=>`<link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:type" content="website"><meta property="og:site_name" content="Oficina CAM"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${c.lang.replace('-','_')}"><meta property="og:image" content="${base}${heroFile}"><meta property="og:image:alt" content="${esc(update.heroAlt)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="release-095.css"><link rel="stylesheet" href="guide-pair.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script type="module" src="site.js"></script></head>
 <body id="top" data-language="${key}"><a class="skip" href="#main">${c.skip}</a>
-<header class="header"><div class="shell header-inner"><a class="brand" href="${c.file}" aria-label="Oficina CAM"><img src="logo.svg" width="38" height="38" alt=""><span>OFICINA<span class="brand-light"> CAM</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">${c.menu} <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="${c.menu}">${c.nav.map((n,i)=>`<a href="#${['whats-new','toolpaths','features','downloads'][i]}">${n}</a>`).join('')}</nav><div class="header-actions"><label class="language"><span class="sr-only">${c.language}</span><select aria-label="${c.language}">${Object.entries(content).map(([k,v])=>`<option value="${v.file}" ${k===key?'selected':''}>${{en:'EN',pt:'PT',es:'ES'}[k]}</option>`).join('')}</select></label>${btn(c.web,app,'primary top-cta')}</div></div></header>
+<header class="header"><div class="shell header-inner"><a class="brand" href="${c.file}" aria-label="Oficina CAM"><img src="logo.svg" width="38" height="38" alt=""><span>OFICINA<span class="brand-light"> CAM</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">${c.menu} <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="${c.menu}">${c.nav.map((n,i)=>`<a href="#${['whats-new','toolpaths','features','downloads'][i]}">${n}</a>`).join('')}${guideLink(key)}</nav><div class="header-actions"><label class="language"><span class="sr-only">${c.language}</span><select aria-label="${c.language}">${Object.entries(content).map(([k,v])=>`<option value="${v.file}" ${k===key?'selected':''}>${{en:'EN',pt:'PT',es:'ES'}[k]}</option>`).join('')}</select></label>${btn(c.web,app,'primary top-cta')}</div></div></header>
 <main id="main">
 <section class="hero">
  <div class="shell hero-grid">
   <div class="hero-copy">
    <p class="eyebrow">${c.eyebrow}</p><h1>${c.hero}</h1><p class="intro">${c.intro}</p>
    <div class="actions">${btn(c.web,app)}${btn(c.desktop,'#downloads','outline')}</div>
-   <div class="hero-links"><a href="#whats-new">${update.discovery} ↓</a><a href="#demo">${c.videoWatch} ▷</a></div>
+   <div class="hero-links"><a href="#four-axis">${update.discovery} ↓</a><a href="#demo">${c.videoWatch} ▷</a></div>
    <p class="micro">${c.micro}</p>
   </div>
   ${clip(heroFile,update.heroAlt,update.heroCaption,true)}
  </div>
  <div class="shell proof-strip">${c.pill.map(t=>`<span>${t}</span>`).join('')}</div>
 </section>
+${promo(key)}
+${render095(key, repo)}
 <section class="section workspace-section" id="cross">
  <div class="shell">
   <div class="section-heading"><div><p class="eyebrow">${c.flowEye}</p><h2>${c.flowTitle}</h2></div><p>${c.flowText}</p></div>
@@ -51,10 +56,10 @@ for(const [key,c] of Object.entries(content)){
   <div class="workflow">${c.workflow.map(([t,d],i)=>`<article><span class="workflow-symbol" aria-hidden="true">0${i+1}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
  </div>
 </section>
-<section class="section rotary" id="whats-new" aria-labelledby="whats-new-title">
+<section class="section rotary" id="four-axis" aria-labelledby="four-axis-title">
  <div class="shell">
   <div class="section-heading">
-   <div><p class="eyebrow">OFICINA CAM 0.93.0 <span class="stage">${update.experimental}</span></p><h2 id="whats-new-title">${update.title}</h2></div>
+   <div><p class="eyebrow">OFICINA CAM 0.93.0 <span class="stage">${update.experimental}</span></p><h2 id="four-axis-title">${update.title}</h2></div>
    <p>${update.summary}</p>
   </div>
   <div class="indexed-layout">
@@ -67,7 +72,7 @@ for(const [key,c] of Object.entries(content)){
   <div class="release-meta"><h3>${update.also}</h3><p>${update.more} <a class="text-link" href="#controllers">${update.posts}</a></p></div>
   <div class="actions release-guide">${btn(update.notes,repo+'/releases/tag/v0.93.0','dark')}<a class="text-link" href="${manual}">${update.manual}</a></div>
   <nav class="guide-languages" aria-label="${esc(update.languages)}"><h3>${update.languages}</h3><div>${Object.entries(manuals).map(([code,label])=>`<a lang="${code}" hreflang="${code}" href="${app}${code==='pt'?'manual.html':'manual-'+code+'.html'}">${label}</a>`).join('')}</div></nav>
-  <details class="previous-release"><summary>${update.history}</summary><p>${['0.92.0','0.91.0','0.90.0'].map(v=>`<a class="text-link" href="${repo}/releases/tag/v${v}">Oficina CAM ${v}</a>`).join(' · ')}</p></details>
+  <details class="previous-release"><summary>${update.history}</summary><p>${['0.94.0','0.92.0','0.91.0','0.90.0'].map(v=>`<a class="text-link" href="${repo}/releases/tag/v${v}">Oficina CAM ${v}</a>`).join(' · ')}</p></details>
  </div>
 </section>
 <section class="section video-section" id="demo" aria-labelledby="demo-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow">${c.videoEye}</p><h2 id="demo-title">${c.videoTitle}</h2></div><p>${c.videoText}</p></div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${c.videoId}?rel=0&amp;hl=${key==='pt'?'pt-BR':key}" title="${esc(c.videoLabel)}" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="caption"><a class="text-link" href="https://www.youtube.com/watch?v=${c.videoId}">${c.videoLink}</a></p></div></section>
@@ -87,12 +92,15 @@ for(const [key,c] of Object.entries(content)){
 <section class="section community"><div class="shell community-grid"><div><p class="eyebrow">${c.openEye}</p><h2>${c.openTitle}</h2><p class="section-lead">${c.openText}</p><div class="actions">${btn(github+c.contribute,repo,'dark')}${btn(c.source,repo,'text')}</div></div><div class="open-code"><span class="license-monogram">MIT<span>OPEN SOURCE</span></span><ul>${c.contributions.map(x=>`<li><span aria-hidden="true">+</span>${x}</li>`).join('')}</ul></div></div></section>
 <section class="section faq"><div class="shell faq-grid"><h2>${c.faqTitle}</h2><div>${c.faq.map(([q,a],i)=>`<details${i===3?' id="controllers"':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>
 <section class="final-cta"><div class="shell"><h2>${c.finalTitle}</h2><p>${c.finalText}</p>${btn(c.web,app)}</div></section>
-</main><footer><div class="shell footer-main"><a class="brand" href="#top"><img src="logo.svg" width="32" height="32" alt=""><span>OFICINA CAM</span></a><p>${c.footer}</p><div><a href="${manual}">${c.manual}</a><a href="${repo}">${c.github}</a><a href="${repo}/blob/main/LICENSE">${c.license}</a><a href="#privacy">${c.privacyLink}</a></div></div><div class="shell footer-bottom"><span>© 2026 Oficina CAM</span><div>${Object.entries(content).map(([k,v])=>`<a href="${v.file}" lang="${v.lang}" hreflang="${v.lang}" ${k===key?'aria-current="page"':''}>${{en:'English',pt:'Português',es:'Español'}[k]}</a>`).join('')}</div></div></footer>
+</main><footer><div class="shell footer-main"><a class="brand" href="#top"><img src="logo.svg" width="32" height="32" alt=""><span>OFICINA CAM</span></a><p>${c.footer}</p><div>${guideLink(key)}<a href="${manual}">${c.manual}</a><a href="${repo}">${c.github}</a><a href="${repo}/blob/main/LICENSE">${c.license}</a><a href="#privacy">${c.privacyLink}</a></div></div><div class="shell footer-bottom"><span>© 2026 Oficina CAM</span><div>${Object.entries(content).map(([k,v])=>`<a href="${v.file}" lang="${v.lang}" hreflang="${v.lang}" ${k===key?'aria-current="page"':''}>${{en:'English',pt:'Português',es:'Español'}[k]}</a>`).join('')}</div></div></footer>
 <dialog id="image-dialog" aria-label="${c.zoom}"><button class="dialog-close" aria-label="${c.close}">×</button><img alt=""><p></p></dialog>
 <noscript><style>#release-status{display:none}.menu-toggle{display:none}@media(max-width:850px){#navigation{display:flex;flex-wrap:wrap;position:static;padding:0}.header-inner{flex-wrap:wrap}}</style></noscript></body></html>`;
  fs.writeFileSync(new URL(c.file,import.meta.url),html);
 }
-fs.writeFileSync(new URL('sitemap.xml',import.meta.url),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${Object.entries(content).map(([key,c])=>`<url><loc>${base+(key==='en'?'':c.file)}</loc>${Object.entries(content).map(([k,v])=>`<xhtml:link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}"/>`).join('')}</url>`).join('')}</urlset>`);
+for(const [key,c] of Object.entries(guides)) {
+ fs.writeFileSync(new URL(c.file,import.meta.url),renderGuide(key,base));
+}
+fs.writeFileSync(new URL('sitemap.xml',import.meta.url),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${Object.entries(content).map(([key,c])=>`<url><loc>${base+(key==='en'?'':c.file)}</loc>${Object.entries(content).map(([k,v])=>`<xhtml:link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}"/>`).join('')}</url>`).join('')}${guideSitemap(base)}</urlset>`);
 fs.writeFileSync(new URL('robots.txt',import.meta.url),'User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n');
 fs.writeFileSync(new URL('.nojekyll',import.meta.url),'');
-console.log('Built English, Portuguese and Spanish landing pages.');
+console.log('Built three localized homepages and both e-book pages.');

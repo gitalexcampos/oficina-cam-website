@@ -14,7 +14,7 @@ function release(version='v123.4.5') {
   })};
 }
 test('finds all six installers from the returned stable release without pinning a version',()=>{
-  for(const version of ['v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
+  for(const version of ['v0.95.0','v0.94.0','v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
     const result=resolveInstallers(release(version));
     assert.equal(result.version,version);
     assert.equal(Object.keys(result.links).length,6);
@@ -69,7 +69,7 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.ok(html.includes('rel="canonical"'));
   assert.ok(html.includes('id="whats-new"'));
   assert.ok(html.includes('/releases/tag/v0.90.0'));
-  for(const version of ['0.93.0','0.92.0','0.91.0'])assert.ok(html.includes('/releases/tag/v'+version));
+  for(const version of ['0.95.0','0.94.0','0.93.0','0.92.0','0.91.0'])assert.ok(html.includes('/releases/tag/v'+version));
   assert.doesNotMatch(html,/#novidades-0\d+/);
   for(const code of ['pt','en','es','de','it','fr'])assert.ok(html.includes('https://app.oficinacam.com/manual'+(code==='pt'?'':'-'+code)+'.html"'));
   assert.doesNotMatch(html.split('id="roadmap"')[1].split('</section>')[0],/3D Adaptive Clearing|Desbaste Adaptativo 3D/i);
@@ -83,7 +83,7 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.match(roadmap,/short term|curto prazo|corto plazo/);
   assert.equal(update.operations.length,5);
   for(const link of ['#downloads','#controllers','#whats-new','#demo'])assert.ok(html.includes('href="'+link+'"'));
-  for(const controller of ['Mach3','Mach4','GRBL 1.1','LinuxCNC','DDCS 3.1','DDCS 4.1','DDCS Expert','FluidNC'])assert.ok(html.includes(controller));
+  for(const controller of ['Mach3','Mach4','GRBL 1.1','LinuxCNC','DDCS 3.1','DDCS 4.1','DDCS Expert','FluidNC','Estlcam'])assert.ok(html.includes(controller));
   const featured=[...html.matchAll(/<img src="(screenshots\/[^"]+\.webp)"/g)].map(m=>m[1]);
   const localized=id=>'screenshots/'+id+'-'+language+'.webp';
   assert.deepEqual(featured,['rotary-finish','cross-walnut-xyz','indexed-machining','toolpath'].map(localized));
@@ -115,7 +115,7 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   const structured=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   const software=structured['@graph'][0];
   assert.equal(software.offers.price,'0');
-  assert.equal(software.softwareVersion,'0.93.0');
+  assert.equal(software.softwareVersion,'0.95.0');
   assert.equal(software.inLanguage.length,7);
   assert.deepEqual(software.screenshot,featured.map(file=>'https://www.oficinacam.com/'+file));
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
@@ -125,4 +125,58 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
     assert.ok(fs.existsSync(new URL(path,import.meta.url)),path);
   }
   for(const [,tag] of html.matchAll(/(<img\b[^>]*>)/g)) assert.ok(/\balt="/.test(tag));
+});
+
+
+const read=file=>fs.readFileSync(new URL(file,import.meta.url),'utf8');
+const bookPages=['ebook.html','ebook-pt.html'];
+const map=read('sitemap.xml');
+for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book links and localized 0.95 highlights',()=>{
+  const html=read(c.file);
+  const target=bookPages[Number(lang==='pt')];
+  const callout=html.split('id="ebook"')[1].split('</section>')[0];
+  assert.match(callout,/PDF.*EPUB.*US\$ 10/);
+  assert.ok(callout.includes('href="'+target+'"'));
+  assert.ok(html.split('</header>')[0].includes('href="'+target+'"'));
+  assert.ok(html.split('<footer>')[1].includes('href="'+target+'"'));
+  assert.ok(callout.includes('assets/ebook/cover-pt.webp')&&callout.includes('assets/ebook/cover-en.webp'));
+  if(lang==='es') assert.match(callout,/Ver la guía en inglés/);
+  assert.ok(!html.includes('pay.hotmart.com'));
+  const recent=html.split('id="whats-new"')[1].split('</section>')[0];
+  for(const feature of ['0.95.0','G54','G55','32','Estlcam','LinuxCNC','FluidNC']) assert.ok(recent.includes(feature),feature);
+  assert.ok(html.includes('id="four-axis"'));
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length);
+});
+for (const [i, file] of bookPages.entries()) test(file+': one bilingual USD offer, local illustrations and sample only',()=>{
+  const html=read(file);
+  const language=i?'pt':'en';
+  const expected='https://pay.hotmart.com/N109081177K?off=4e6yj8h5&hotfeature=51';
+  assert.ok(html.includes('<html lang="'+(i?'pt-BR':'en')+'">'));
+  assert.equal((html.match(/<h1>/g)||[]).length,1);
+  assert.ok(html.includes('US$ 10')&&html.includes('PDF')&&html.includes('EPUB'));
+  assert.doesNotMatch(html,/R\$|BRL|undefined|\.pdf\b|\.epub\b/i);
+  const buttons=[...html.matchAll(/<a href="([^"]+)" class="purchase/g)];
+  assert.equal(buttons.length,3);
+  for(const [,url] of buttons) assert.equal(url.replaceAll('&amp;','&'),expected);
+  const book=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(book['@type'],'Book');
+  assert.equal(book.offers.price,'10');
+  assert.equal(book.offers.priceCurrency,'USD');
+  assert.equal(book.offers.url,expected);
+  assert.equal(book.numberOfPages,188);
+  assert.equal(book.url,'https://www.oficinacam.com/'+file);
+  assert.ok(html.includes('rel="canonical" href="'+book.url+'"'));
+  assert.ok(html.includes('href="'+bookPages[1-i]+'"'));
+  assert.ok(map.includes('<loc>'+book.url+'</loc>'));
+  assert.ok(html.includes('assets/ebook/cover-'+language+'.webp'));
+  for (const n of [13,71,111]) assert.ok(html.includes('href="assets/ebook/page-'+n+'-'+language+'.webp"'));
+  assert.equal((html.match(/class="choice"/g)||[]).length,3);
+  for(const [,src] of html.matchAll(/(?:src|href)="([^":#]+)"/g)) assert.ok(fs.existsSync(new URL(src,import.meta.url)),src);
+  for(const [,target] of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+target+'"'));
+});
+test('no book downloads in the public media directory',()=>{
+  const files=fs.readdirSync(new URL('assets/ebook/',import.meta.url));
+  assert.equal(files.filter(f=>/\.(?:pdf|epub|zip)$/i.test(f)).length,0);
+  assert.equal(files.filter(f=>f.startsWith('page-')).length,6);
 });

@@ -18,11 +18,11 @@ npm test
 python -m http.server 4180
 ```
 
-Open http://localhost:4180. Edit `content.mjs` and `release-093.mjs` for English, Portuguese and Spanish copy, `build.mjs` for HTML, `style.css` for presentation, and `site.js` for interactions. Run the build and commit the generated HTML, sitemap and robots.txt together with the source changes. GitHub Pages serves the `main` branch root.
+Open http://localhost:4180. Edit `content.mjs`, `release-095.mjs` and `release-093.mjs` for English, Portuguese and Spanish copy, `build.mjs` for HTML, `style.css` for presentation, and `site.js` for interactions. Run the build and commit the generated HTML, sitemap and robots.txt together with the source changes. GitHub Pages serves the `main` branch root.
 
 ## Latest desktop installers
 
-On every page load, the site queries the public GitHub API's `/repos/gitalexcampos/oficina-cam/releases/latest` endpoint. The six download buttons resolve to installer assets of that stable release, including separate Apple Silicon and Intel macOS installers. Versions and filenames are not hardcoded. Drafts, prereleases, mismatched release tags and external asset hosts are rejected.
+On each homepage load, the site queries the public GitHub API's `/repos/gitalexcampos/oficina-cam/releases/latest` endpoint. The six download buttons resolve to installer assets of that stable release, including separate Apple Silicon and Intel macOS installers. Versions and filenames are not hardcoded. Drafts, prereleases, mismatched release tags and external asset hosts are rejected.
 
 If GitHub is unavailable, rate-limited, or an installer is missing, the affected buttons open the official **latest release page**. They never fall back to an older cached installer. The browser app always links to its existing Pages URL.
 
@@ -36,7 +36,13 @@ SolidCraft and MCP are desktop-only features. Fixture-aware toolpaths and machin
 
 ## Localization and SEO
 
-English is served at `/`, Portuguese at `/pt.html`, and Spanish at `/es.html`. Each is complete static HTML with its own title, description, canonical URL, language alternatives and structured data. The sitemap lists all three pages. No language redirect hides the English default or prevents search engines from reading the localized pages.
+English is served at `/`, Portuguese at `/pt.html`, and Spanish at `/es.html`. Each is complete static HTML with its own title, description, canonical URL, language alternatives and structured data. The sitemap lists all three homepages and the two e-book pages. No language redirect hides the English default or prevents search engines from reading the localized pages.
+
+## Beginner’s guide
+
+The English and Brazilian Portuguese pages are generated as `ebook.html` and `ebook-pt.html`. Spanish visitors are directed to the English sales page. The three homepages share a single bilingual offer in US dollars. Set the Hotmart URL in `ebook-content.mjs`. The layout and the sample reader live in `ebook.mjs`, `ebook.css`, `guide-pair.css` and `ebook.js`.
+
+Only the covers, the author photo and samples from pages 13, 71 and 111 belong in the public site. Keep the complete PDF and EPUB files outside this repository. Manrope is served locally under the [SIL Open Font License](assets/ebook/OFL.txt).
 
 ## License
 

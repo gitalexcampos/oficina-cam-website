@@ -1,0 +1,44 @@
+/* Two language editions, one offer. Shared by the homepage and the guide. */
+.guide-pair {
+  position:relative;
+  width:min(100%, 395px);
+  aspect-ratio:1.19;
+  justify-self:center;
+  isolation:isolate;
+}
+.guide-pair img {
+  display:block;
+  position:absolute;
+  width:58%;
+  height:auto;
+  border-radius:2px 5px 5px 2px;
+  box-shadow:1px 1px 0 #93aebe,3px 4px 0 #415561,6px 8px 20px #020c1666, -6px 12px 40px #01111c88;
+}
+.guide-pair img:first-child { right:6%; top:0; transform:rotate(11deg) }
+.guide-pair img:last-child { left:6%; bottom:0; transform:rotate(-8deg) }
+.guide-callout {
+  padding:clamp(66px, 7vw, 106px) 0;
+  color:white;
+  background:radial-gradient(ellipse at 27% 60%,#15485c,transparent 54%),#071720;
+  border-top:1px solid #244852;
+}
+.guide-callout-inner { display:grid; grid-template-columns: .85fr 1.2fr; gap:7%; align-items:center }
+.guide-callout .eyebrow { color:#ffab61; text-transform:uppercase; margin-bottom:14px }
+.guide-callout h2 { font-size:clamp(2.2rem,3.8vw,3.9rem); max-width:18ch; text-wrap:balance }
+.guide-callout h2 + p { margin-top:20px; max-width:61ch; color:#c0d0da; font-size:1.06rem }
+.guide-callout .guide-pack { margin:0 0 24px; font-weight:600 }
+.guide-pack strong { color:#ffb06d; white-space:nowrap }
+.guide-callout .button { color:#0b1822; background:#ffa04a }
+.guide-callout .button:hover { background:#ffb273 }
+.header .guide-link { color:#ffb069 }
+.header .guide-link:hover { color:white }
+@media (min-width:851px) and (max-width:1260px) {
+  .header .top-cta { display:none }
+  .header #navigation { gap:16px; font-size:.87rem }
+  .header .header-inner { gap:16px }
+}
+@media (max-width:850px) {
+  .guide-callout-inner { grid-template-columns:1fr; gap:50px; text-align:center }
+  .guide-callout .guide-pair { width:min(76%,310px) }
+  .guide-callout h2,.guide-callout p { margin-inline:auto }
+}
