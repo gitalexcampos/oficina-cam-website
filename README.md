@@ -18,11 +18,15 @@ npm test
 python -m http.server 4180
 ```
 
-Open http://localhost:4180. Edit `content.mjs`, `release-095.mjs` and `release-093.mjs` for English, Portuguese and Spanish copy, `build.mjs` for HTML, `style.css` for presentation, and `site.js` for interactions. Run the build and commit the generated HTML, sitemap and robots.txt together with the source changes. GitHub Pages serves the `main` branch root.
+Open http://localhost:4180. Edit `content.mjs`, `release-096.mjs`, `release-095.mjs` and `release-093.mjs` for English, Portuguese and Spanish copy, `build.mjs` for HTML, `style.css` for presentation, and `site.js` for interactions. Run the build and commit the generated HTML, sitemap and robots.txt together with the source changes. GitHub Pages serves the `main` branch root.
+
+## Current release
+
+The 0.96 highlights link to the matching sections of each illustrated manual. The three homepages include 17 machining examples, the custom post library and the FANUC walkthrough. New localized captures show bore milling, screw seats, thread milling, rigid tapping and 2D chamfer on synthetic plates. The screenshots show toolpaths or simulations, not physical machine tests.
 
 ## Latest desktop installers
 
-On each homepage load, the site queries the public GitHub API's `/repos/gitalexcampos/oficina-cam/releases/latest` endpoint. The six download buttons resolve to installer assets of that stable release, including separate Apple Silicon and Intel macOS installers. Versions and filenames are not hardcoded. Drafts, prereleases, mismatched release tags and external asset hosts are rejected.
+On each homepage load, the site queries the public GitHub API's `/repos/gitalexcampos/oficina-cam/releases/latest` endpoint. The six download buttons resolve to installer assets of that stable release, including separate Apple Silicon and Intel macOS installers. Installer links are resolved at runtime. The release notes on GitHub also include a direct download table for that version. Drafts, prereleases, mismatched release tags and external asset hosts are rejected.
 
 If GitHub is unavailable, rate-limited, or an installer is missing, the affected buttons open the official **latest release page**. They never fall back to an older cached installer. The browser app always links to its existing Pages URL.
 

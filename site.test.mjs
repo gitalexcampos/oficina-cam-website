@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {release096, guides096} from './release-096.mjs';
 import {release093} from './release-093.mjs';
 import {gallery090} from './gallery-090.mjs';
 import {content} from './content.mjs';
@@ -14,7 +15,7 @@ function release(version='v123.4.5') {
   })};
 }
 test('finds all six installers from the returned stable release without pinning a version',()=>{
-  for(const version of ['v0.95.0','v0.94.0','v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
+  for(const version of ['v0.96.0','v0.95.0','v0.94.0','v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
     const result=resolveInstallers(release(version));
     assert.equal(result.version,version);
     assert.equal(Object.keys(result.links).length,6);
@@ -32,6 +33,16 @@ test('does not use signatures, stale versions, foreign hosts or prereleases',()=
   assert.equal(links['mac-arm'],undefined);
   assert.throws(()=>resolveInstallers({...r,prerelease:true}));
   assert.throws(()=>resolveInstallers({...r,draft:true}));
+});
+test('incomplete and modified installer links keep the stable release fallback',()=>{
+  const r=release('v0.96.0');
+  r.assets[0].state='starter';
+  r.assets[1].size=0;
+  r.assets[2].browser_download_url+='?other';
+  r.assets[3].browser_download_url+='#fragment';
+  const links=resolveInstallers(r).links;
+  assert.equal(Object.keys(links).length,2);
+  assert.ok(Object.values(links).every(url=>url.includes('_linux-x64.')));
 });
 test('assets must name the release exactly even when hosted under the right tag',()=>{
   const r=release('v0.93.0');
@@ -69,12 +80,12 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.ok(html.includes('rel="canonical"'));
   assert.ok(html.includes('id="whats-new"'));
   assert.ok(html.includes('/releases/tag/v0.90.0'));
-  for(const version of ['0.95.0','0.94.0','0.93.0','0.92.0','0.91.0'])assert.ok(html.includes('/releases/tag/v'+version));
+  for(const version of ['0.96.0','0.95.0','0.94.0','0.93.0','0.92.0','0.91.0'])assert.ok(html.includes('/releases/tag/v'+version));
   assert.doesNotMatch(html,/#novidades-0\d+/);
   for(const code of ['pt','en','es','de','it','fr'])assert.ok(html.includes('https://app.oficinacam.com/manual'+(code==='pt'?'':'-'+code)+'.html"'));
   assert.doesNotMatch(html.split('id="roadmap"')[1].split('</section>')[0],/3D Adaptive Clearing|Desbaste Adaptativo 3D/i);
-  const strategyIds=[...c.strategies,...gallery090[language].newOps].map(([id])=>id);
-  assert.equal(strategyIds.length,12);
+  const strategyIds=[...c.strategies,...gallery090[language].newOps,...release096[language].tools].map(([id])=>id);
+  assert.equal(strategyIds.length,17);
   for (const id of strategyIds) assert.ok(html.includes(`src="screenshots/${id}-${language}.jpg"`));
   for(const [title,description] of update.operations)assert.ok(html.includes(title)&&html.includes(description));
   const roadmap=html.split('id="roadmap"')[1].split('</section>')[0];
@@ -83,7 +94,7 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.match(roadmap,/short term|curto prazo|corto plazo/);
   assert.equal(update.operations.length,5);
   for(const link of ['#downloads','#controllers','#whats-new','#demo'])assert.ok(html.includes('href="'+link+'"'));
-  for(const controller of ['Mach3','Mach4','GRBL 1.1','LinuxCNC','DDCS 3.1','DDCS 4.1','DDCS Expert','FluidNC','Estlcam'])assert.ok(html.includes(controller));
+  for(const controller of ['Mach3','Mach4','GRBL 1.1','LinuxCNC','DDCS 3.1','DDCS 4.1','DDCS Expert','FluidNC','Estlcam','MASSO G3','FANUC 0i-MF Plus','SINUMERIK 828D'])assert.ok(html.includes(controller));
   const featured=[...html.matchAll(/<img src="(screenshots\/[^"]+\.webp)"/g)].map(m=>m[1]);
   const localized=id=>'screenshots/'+id+'-'+language+'.webp';
   assert.deepEqual(featured,['rotary-finish','cross-walnut-xyz','indexed-machining','toolpath'].map(localized));
@@ -115,7 +126,7 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   const structured=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   const software=structured['@graph'][0];
   assert.equal(software.offers.price,'0');
-  assert.equal(software.softwareVersion,'0.95.0');
+  assert.equal(software.softwareVersion,'0.96.0');
   assert.equal(software.inLanguage.length,7);
   assert.deepEqual(software.screenshot,featured.map(file=>'https://www.oficinacam.com/'+file));
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
@@ -131,7 +142,7 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
 const read=file=>fs.readFileSync(new URL(file,import.meta.url),'utf8');
 const bookPages=['ebook.html','ebook-pt.html'];
 const map=read('sitemap.xml');
-for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book links and localized 0.95 highlights',()=>{
+for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book links and localized 0.96 highlights',()=>{
   const html=read(c.file);
   const target=bookPages[Number(lang==='pt')];
   const callout=html.split('id="ebook"')[1].split('</section>')[0];
@@ -143,7 +154,21 @@ for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book link
   if(lang==='es') assert.match(callout,/Ver la guía en inglés/);
   assert.ok(!html.includes('pay.hotmart.com'));
   const recent=html.split('id="whats-new"')[1].split('</section>')[0];
-  for(const feature of ['0.95.0','G54','G55','32','Estlcam','LinuxCNC','FluidNC']) assert.ok(recent.includes(feature),feature);
+  for(const feature of ['0.96.0','MASSO G3','FANUC','M00','Estlcam','.ofpost','#holes']) assert.ok(recent.includes(feature),feature);
+  assert.ok(!recent.includes('0.95.0'));
+  assert.match(html,/OFICINA CAM 0\.96\.0  \/ /);
+  const setups=html.split('id="setups"')[1].split('</section>')[0];
+  for(const feature of ['G54','G55','32','LinuxCNC','FluidNC'])assert.ok(setups.includes(feature),feature);
+  const manual='https://app.oficinacam.com/manual'+(lang==='pt'?'':'-'+lang)+'.html#';
+  for(const anchor of [...Object.values(guides096),'pos-fanuc','pos-codigos','pos-operacoes','novidades'])assert.ok(html.includes(manual+anchor),anchor);
+  assert.ok(html.includes('screenshots/fanuc-'+lang+'.jpg'));
+  assert.equal(release096[lang].tools.length,5);
+  for(const [id, title] of release096[lang].tools){
+    assert.ok(html.includes('<h3>'+title+'</h3>'));
+    const photo=fs.readFileSync(new URL('screenshots/'+id+'-'+lang+'.jpg',import.meta.url));
+    assert.equal(photo.readUInt16BE(),0xffd8);
+    assert.ok(photo.length>5000 && photo.length<700000,id);
+  }
   assert.ok(html.includes('id="four-axis"'));
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);

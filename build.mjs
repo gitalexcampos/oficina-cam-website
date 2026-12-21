@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {release096, version, guides096} from './release-096.mjs';
 import {release095,render095} from './release-095.mjs';
 import {guides} from './ebook-content.mjs';
 import {guideLink, promo, renderGuide, guideSitemap} from './ebook.mjs';
@@ -14,10 +15,11 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceA
 const github='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>';
 for(const [key,c] of Object.entries(content)){
  const url=base+(key==='en'?'':c.file),manual=app+(key==='pt'?'manual.html':`manual-${key}.html`);
- const update=release093[key],gallery=gallery090[key];
+ const update=release093[key],gallery=gallery090[key],current=release096[key];
  const screenshot=name=>'screenshots/'+name+'-'+key+'.webp';
  const heroFile=screenshot('rotary-finish'),workspaceFile=screenshot('cross-walnut-xyz'),indexFile=screenshot('indexed-machining'),simulationFile=screenshot('toolpath');
- const strategies=[...c.strategies,...gallery.newOps].map(([id,title,description,tag])=>
+ const threadLabel = current.tools.find(([id])=>id==='thread')[1]+' · M12 × '+(key==='en'?'1.25':'1,25')+' mm';
+ const strategies=[...c.strategies.filter(([id])=>id!=='drilling'),...gallery.newOps].map(([id,title,description,tag])=>
    [id,title,({adaptive2d:release091[key].adaptive,adaptive3d:release091[key].rough})[id]??description,tag]);
  const btn=(label,href,cls='primary')=>`<a class="button ${cls}" href="${href}">${label}</a>`;
  const image=(src,alt,cls='')=>`<a class="image-link ${cls}" href="${src}" data-zoom aria-label="${esc(c.zoom+': '+alt)}"><img src="${src}" alt="${esc(alt)}" loading="lazy" width="1280" height="720"><span class="expand" aria-hidden="true">⤢</span></a>`;
@@ -29,9 +31,14 @@ for(const [key,c] of Object.entries(content)){
    </figcaption>
   </figure>`;
  const assetButton=(id,label)=>`<a class="installer" data-asset="${id}" href="${repo}/releases/latest"><span>${label}</span><span class="filetype">${c.download}</span></a>`;
- const schema={'@context':'https://schema.org','@graph':[{'@type':'SoftwareApplication',name:'Oficina CAM',applicationCategory:'DesignApplication',operatingSystem:'Web browser, Windows, macOS, Linux',description:c.description,url:app,downloadUrl:repo+'/releases/latest',isAccessibleForFree:true,license:repo+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:[update.indexed,...[...release095[key].features,...update.operations,...c.features].map(x=>x[0])],screenshot:[heroFile,workspaceFile,indexFile,simulationFile].map(file=>base+file),softwareVersion:'0.95.0',inLanguage:['en','pt-BR','es','de','it','fr','ru'],author:{'@type':'Person',name:'Alex Campos'}},{'@type':'WebPage',name:c.title,url,inLanguage:c.lang,description:c.description},{'@type':'FAQPage',mainEntity:c.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
+ const strategyCard=([id,title,description,tag])=>{
+   const file=`screenshots/${id}-${key}.jpg`;
+   const link=guides096[id];
+   return `<article class="strategy"><a class="strategy-image" href="${file}" data-zoom aria-label="${esc(c.zoom+' · '+title)}"><img src="${file}" alt="${esc(title+' · '+tag)}" loading="lazy" width="800" height="460"><span class="expand" aria-hidden="true">⤢</span></a><div class="strategy-copy"><span class="tag">${tag}</span><h3>${title}</h3><p>${description}</p>${link?`<a class="text-link" href="${manual}#${link}" aria-label="${esc(current.guide)} · ${esc(title)}">${current.guide} ↗</a>`:''}</div></article>`;
+ };
+ const schema={'@context':'https://schema.org','@graph':[{'@type':'SoftwareApplication',name:'Oficina CAM',applicationCategory:'DesignApplication',operatingSystem:'Web browser, Windows, macOS, Linux',description:c.description,url:app,downloadUrl:repo+'/releases/latest',isAccessibleForFree:true,license:repo+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:[update.indexed,...current.tools.map(x=>x[1]),...[...release095[key].features,...update.operations,...c.features].map(x=>x[0])],screenshot:[heroFile,workspaceFile,indexFile,simulationFile].map(file=>base+file),softwareVersion:version,releaseNotes:repo+'/releases/tag/v'+version,inLanguage:['en','pt-BR','es','de','it','fr','ru'],author:{'@type':'Person',name:'Alex Campos'}},{'@type':'WebPage',name:c.title,url,inLanguage:c.lang,description:c.description},{'@type':'FAQPage',mainEntity:c.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
  const html=`<!doctype html>
-<html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}"><meta name="theme-color" content="#101b23"><meta name="robots" content="index,follow"><link rel="canonical" href="${url}">${Object.entries(content).map(([k,v])=>`<link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:type" content="website"><meta property="og:site_name" content="Oficina CAM"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${c.lang.replace('-','_')}"><meta property="og:image" content="${base}${heroFile}"><meta property="og:image:alt" content="${esc(update.heroAlt)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="release-095.css"><link rel="stylesheet" href="guide-pair.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script type="module" src="site.js"></script></head>
+<html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}"><meta name="theme-color" content="#101b23"><meta name="robots" content="index,follow"><link rel="canonical" href="${url}">${Object.entries(content).map(([k,v])=>`<link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:type" content="website"><meta property="og:site_name" content="Oficina CAM"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${c.lang.replace('-','_')}"><meta property="og:image" content="${base}${heroFile}"><meta property="og:image:alt" content="${esc(update.heroAlt)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="release-095.css"><link rel="stylesheet" href="release-096.css"><link rel="stylesheet" href="guide-pair.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script type="module" src="site.js?v=096"></script></head>
 <body id="top" data-language="${key}"><a class="skip" href="#main">${c.skip}</a>
 <header class="header"><div class="shell header-inner"><a class="brand" href="${c.file}" aria-label="Oficina CAM"><img src="logo.svg" width="38" height="38" alt=""><span>OFICINA<span class="brand-light"> CAM</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">${c.menu} <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="${c.menu}">${c.nav.map((n,i)=>`<a href="#${['whats-new','toolpaths','features','downloads'][i]}">${n}</a>`).join('')}${guideLink(key)}</nav><div class="header-actions"><label class="language"><span class="sr-only">${c.language}</span><select aria-label="${c.language}">${Object.entries(content).map(([k,v])=>`<option value="${v.file}" ${k===key?'selected':''}>${{en:'EN',pt:'PT',es:'ES'}[k]}</option>`).join('')}</select></label>${btn(c.web,app,'primary top-cta')}</div></div></header>
 <main id="main">
@@ -48,7 +55,25 @@ for(const [key,c] of Object.entries(content)){
  <div class="shell proof-strip">${c.pill.map(t=>`<span>${t}</span>`).join('')}</div>
 </section>
 ${promo(key)}
-${render095(key, repo)}
+<section class="section release-096" id="whats-new" aria-labelledby="whats-new-title">
+ <div class="shell">
+  <div class="release-focus">
+   <div>
+    <p class="eyebrow">${current.eyebrow} ${version}</p>
+    <h2 id="whats-new-title">${current.title}</h2>
+    <p class="section-lead">${current.intro}</p>
+    <div class="actions">${btn(current.explore,'#holes')}<a class="text-link" href="${repo}/releases/tag/v${version}">${current.notes} ↗</a></div>
+   </div>
+   <figure>
+    ${image('screenshots/thread-'+key+'.jpg',threadLabel)}
+    <figcaption><span class="legend-line"></span>${threadLabel}</figcaption>
+   </figure>
+  </div>
+  <div class="release-highlights">
+   ${[[current.library,current.editor,current.tutorial,'pos-fanuc'],[current.controller,current.output,current.compare,'pos-operacoes'],[current.pockets,current.order,current.pocketLink,'desbaste-2d-ordem']].map(([title,body,link,anchor])=>`<article><h3>${title}</h3><p>${body}</p><a class="text-link" href="${manual}#${anchor}">${link} ↗</a></article>`).join('')}
+  </div>
+ </div>
+</section>
 <section class="section workspace-section" id="cross">
  <div class="shell">
   <div class="section-heading"><div><p class="eyebrow">${c.flowEye}</p><h2>${c.flowTitle}</h2></div><p>${c.flowText}</p></div>
@@ -56,10 +81,11 @@ ${render095(key, repo)}
   <div class="workflow">${c.workflow.map(([t,d],i)=>`<article><span class="workflow-symbol" aria-hidden="true">0${i+1}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
  </div>
 </section>
+${render095(key, manual)}
 <section class="section rotary" id="four-axis" aria-labelledby="four-axis-title">
  <div class="shell">
   <div class="section-heading">
-   <div><p class="eyebrow">OFICINA CAM 0.93.0 <span class="stage">${update.experimental}</span></p><h2 id="four-axis-title">${update.title}</h2></div>
+   <div><p class="eyebrow">OFICINA CAM <span class="stage">${update.experimental}</span></p><h2 id="four-axis-title">${update.title}</h2></div>
    <p>${update.summary}</p>
   </div>
   <div class="indexed-layout">
@@ -70,19 +96,35 @@ ${render095(key, repo)}
   <dl class="operations-list">${update.operations.map(([name,detail])=>`<div><dt>${name}</dt><dd>${detail}</dd></div>`).join('')}</dl>
   <p class="rotary-warning">${update.check}</p>
   <div class="release-meta"><h3>${update.also}</h3><p>${update.more} <a class="text-link" href="#controllers">${update.posts}</a></p></div>
-  <div class="actions release-guide">${btn(update.notes,repo+'/releases/tag/v0.93.0','dark')}<a class="text-link" href="${manual}">${update.manual}</a></div>
+  <div class="actions release-guide">${btn(current.read,manual+'#novidades','dark')}<a class="text-link" href="${manual}#pos-codigos">${current.outputLink}</a></div>
   <nav class="guide-languages" aria-label="${esc(update.languages)}"><h3>${update.languages}</h3><div>${Object.entries(manuals).map(([code,label])=>`<a lang="${code}" hreflang="${code}" href="${app}${code==='pt'?'manual.html':'manual-'+code+'.html'}">${label}</a>`).join('')}</div></nav>
-  <details class="previous-release"><summary>${update.history}</summary><p>${['0.94.0','0.92.0','0.91.0','0.90.0'].map(v=>`<a class="text-link" href="${repo}/releases/tag/v${v}">Oficina CAM ${v}</a>`).join(' · ')}</p></details>
+  <details class="previous-release"><summary>${update.history}</summary><p>${['0.95.0','0.94.0','0.93.0','0.92.0','0.91.0','0.90.0'].map(v=>`<a class="text-link" href="${repo}/releases/tag/v${v}">Oficina CAM ${v}</a>`).join(' · ')}</p></details>
  </div>
 </section>
 <section class="section video-section" id="demo" aria-labelledby="demo-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow">${c.videoEye}</p><h2 id="demo-title">${c.videoTitle}</h2></div><p>${c.videoText}</p></div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${c.videoId}?rel=0&amp;hl=${key==='pt'?'pt-BR':key}" title="${esc(c.videoLabel)}" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="caption"><a class="text-link" href="https://www.youtube.com/watch?v=${c.videoId}">${c.videoLink}</a></p></div></section>
 <section class="section privacy-section" id="privacy" aria-labelledby="privacy-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow">${c.privacyEye}</p><h2 id="privacy-title">${c.privacyTitle}</h2></div><p>${c.privacyLead}</p></div><div class="privacy-grid">${c.privacyCards.map(([title,text])=>`<article><h3>${title}</h3><p>${text}</p></article>`).join('')}</div><details class="privacy-connections"><summary>${c.privacyConnectionsTitle}</summary><p>${c.privacyConnections}</p></details></div></section>
-<section class="section strategies" id="toolpaths"><div class="shell"><p class="eyebrow">${c.strategyEye}</p><div class="section-heading"><h2>${c.strategyTitle}</h2><p>${c.strategyText}</p></div><div class="strategy-grid">${strategies.map(([id,t,d,tag])=>{const file='screenshots/'+id+'-'+key+'.jpg';return `<article class="strategy"><a class="strategy-image" href="${file}" data-zoom aria-label="${esc(c.zoom+': '+t)}"><img src="${file}" alt="${esc(t+' · '+tag)}" loading="lazy" width="800" height="460"><span class="expand" aria-hidden="true">⤢</span></a><div class="strategy-copy"><span class="tag">${tag}</span><h3>${t}</h3><p>${d}</p></div></article>`;}).join('')}</div><p class="caption strategy-note">${c.strategyNote}</p></div></section>
+<section class="section strategies" id="toolpaths">
+ <div class="shell">
+  <p class="eyebrow">${c.strategyEye}</p>
+  <div class="section-heading"><h2>${c.strategyTitle}</h2><p>${c.strategyText}</p></div>
+  <h3 id="holes" class="group-title">${current.gallery}</h3>
+  <div class="strategy-grid">${[c.strategies.find(([id])=>id==='drilling'),...current.tools].map(strategyCard).join('')}</div>
+  <h3 class="group-title">${current.other}</h3>
+  <div class="strategy-grid">
+   ${strategies.map(strategyCard).join('')}
+   <article class="strategy post-guide">
+    ${image('screenshots/fanuc-'+key+'.jpg',current.alt)}
+    <div class="strategy-copy"><span class="tag">.ofpost · XYZ</span><h3>${current.library}</h3><p>${current.feature[1]}</p><a class="text-link" href="${manual}#pos-fanuc">${current.tutorial} ↗</a></div>
+   </article>
+  </div>
+  <p class="caption strategy-note">${current.safety}</p>
+ </div>
+</section>
 <section class="section cad" id="solidcraft"><div class="shell"><div class="integration-head"><div class="app-pair"><img src="solidcraft.png" alt="SolidCraft" width="55" height="55"><span>+</span><img src="logo.svg" alt="Oficina CAM" width="55" height="55"></div><span class="badge">${c.desktopOnly}</span></div><div class="section-heading"><div><p class="eyebrow">${c.cadEye}</p><h2>${c.cadTitle}</h2></div><p>${c.cadText}</p></div><div class="cad-layout">${image('solidcraft-link.png','SolidCraft + Oficina CAM · '+c.cadSteps[0][0])}<div class="cad-steps">${c.cadSteps.map(([t,d])=>`<article><h3>${t}</h3><p>${d}</p></article>`).join('')}<a class="text-link" href="${manual}#solidcraft-desktop">${c.cadGuide}</a></div></div><p class="caption">${c.cadNote}</p></div></section>
 <section class="section mcp" id="mcp"><div class="shell mcp-grid"><div><span class="badge">${c.desktopOnly}</span><p class="eyebrow">${c.mcpEye}</p><h2>${c.mcpTitle}</h2><p class="section-lead">${c.mcpText}</p><div class="mcp-capabilities">${c.mcpRows.map(([t,d])=>`<div><span>${t}</span><p>${d}</p></div>`).join('')}</div><a class="text-link" href="${manual}#mcp-desktop">${c.mcpGuide}</a></div><div class="agent-illustration"><div class="agent-top"><span class="code-icon">{ }</span><span>MCP / OFICINA CAM</span><span>LOCAL</span></div><p class="agent-caption">${c.mcpExample}</p><blockquote>${c.mcpPrompt}</blockquote><ol class="agent-steps">${c.mcpStages.map(t=>`<li><span class="step-square" aria-hidden="true"></span>${t}</li>`).join('')}</ol><div class="agent-bottom"><img src="logo.svg" width="34" height="34" alt=""><span>STL + SETUP + TOOLPATH</span></div></div></div><p class="shell caption mcp-note">${c.mcpNote}</p></section>
 <section class="section features" id="features"><div class="shell"><p class="eyebrow">${c.featuresEye}</p><h2>${c.featuresTitle}</h2><div class="feature-grid">${c.features.map(([t,d],i)=>`<article><span class="feature-glyph" aria-hidden="true">${['◇','⌖','╱','▷','◎','▣','⊞','⌘','文','⚙'][i]}</span><div><h3>${t}</h3><p>${d}</p></div></article>`).join('')}</div></div></section>
 <section class="section simulation"><div class="shell simulation-grid"><div><p class="eyebrow">${c.simulationEye}</p><h2>${c.simulationTitle}</h2><p class="section-lead">${c.simulationText}</p><p class="caption">${c.simulationNote}</p></div>${screen(simulationFile,update.toolpathAlt)}</div></section>
-<section class="section downloads" id="downloads"><div class="shell"><p class="eyebrow">${c.downloadEye}</p><h2>${c.downloadTitle}</h2><article class="web-download"><div><span class="tag">${c.webCardTag}</span><h3>${c.webCard}</h3><p>${c.webCardText}</p></div>${btn(c.web,app)}</article><div class="release-heading"><h3>${c.releaseLabel} <span id="release-version"></span></h3><a href="${repo}/releases/latest">${c.releaseLink}</a></div><p id="release-status" role="status" data-loading="${esc(c.loading)}" data-ready="${esc(c.ready)}" data-fallback="${esc(c.fallback)}" data-fallback-link="${esc(c.releaseLink)}">${c.loading}</p><div class="download-grid"><article><div class="platform-symbol" aria-hidden="true">⊞</div><h3>${c.windows}</h3>${assetButton('windows-exe','.exe')}${assetButton('windows-msi','.msi')}</article><article><div class="platform-symbol" aria-hidden="true">⌘</div><h3>${c.mac}</h3>${assetButton('mac-arm',c.apple+' · .dmg')}${assetButton('mac-intel',c.intel+' · .dmg')}</article><article><div class="platform-symbol" aria-hidden="true">&gt;_</div><h3>${c.linux}</h3>${assetButton('linux-appimage','AppImage')}${assetButton('linux-deb','Debian · .deb')}</article></div><p class="caption">${c.downloadsNote}</p></div></section>
+<section class="section downloads" id="downloads"><div class="shell"><p class="eyebrow">${c.downloadEye}</p><h2>${c.downloadTitle}</h2><article class="web-download"><div><span class="tag">${c.webCardTag}</span><h3>${c.webCard}</h3><p>${c.webCardText}</p></div>${btn(c.web,app)}</article><div class="release-heading"><h3>${c.releaseLabel} <span id="release-version"></span></h3><a id="release-files" href="${repo}/releases/latest">${c.releaseLink}</a></div><p id="release-status" role="status" data-loading="${esc(c.loading)}" data-ready="${esc(c.ready)}" data-fallback="${esc(c.fallback)}" data-fallback-link="${esc(c.releaseLink)}">${c.loading}</p><div class="download-grid"><article><div class="platform-symbol" aria-hidden="true">⊞</div><h3>${c.windows}</h3>${assetButton('windows-exe','.exe')}${assetButton('windows-msi','.msi')}</article><article><div class="platform-symbol" aria-hidden="true">⌘</div><h3>${c.mac}</h3>${assetButton('mac-arm',c.apple+' · .dmg')}${assetButton('mac-intel',c.intel+' · .dmg')}</article><article><div class="platform-symbol" aria-hidden="true">&gt;_</div><h3>${c.linux}</h3>${assetButton('linux-appimage','AppImage')}${assetButton('linux-deb','Debian · .deb')}</article></div><p class="caption">${c.downloadsNote} <a class="text-link" href="${manual}#novidades">${current.read} ↗</a></p></div></section>
 <section class="section roadmap" id="roadmap" aria-labelledby="roadmap-title">
  <div class="shell section-heading">
   <div><p class="eyebrow">${c.roadmapEye}</p><h2 id="roadmap-title">${c.roadmapTitle}</h2></div>

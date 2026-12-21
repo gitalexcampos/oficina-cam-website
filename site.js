@@ -21,11 +21,11 @@ export function resolveInstallers(release) {
   const links = {};
   for (const [platform, suffix] of Object.entries(formats)) {
     const asset = release.assets.find(a => a?.name === prefixName + suffix);
-    if (!asset) continue;
+    if (!asset || (asset.state && asset.state !== 'uploaded') || asset.size === 0) continue;
     try {
       const url = new URL(asset.browser_download_url);
       const prefix = '/gitalexcampos/oficina-cam/releases/download/';
-      if (url.origin !== 'https://github.com' || !url.pathname.startsWith(prefix) || url.username || url.password) continue;
+      if (url.origin !== 'https://github.com' || !url.pathname.startsWith(prefix) || url.username || url.password || url.hash || url.search) continue;
       const parts = url.pathname.slice(prefix.length).split('/');
       if (parts.length !== 2 || decodeURIComponent(parts[0]) !== release.tag_name || decodeURIComponent(parts[1]) !== asset.name) continue;
       links[platform] = url.href;
@@ -48,6 +48,7 @@ async function loadDownloads() {
     if (!response.ok) throw new Error('Release lookup failed');
     const {version, links} = resolveInstallers(await response.json());
     document.querySelector('#release-version').textContent = version;
+    document.querySelector('#release-files').href = RELEASE_PAGE.replace(/latest$/, 'tag/' + version);
     let found = 0;
     for (const button of buttons) {
       const href = links[button.dataset.asset];
