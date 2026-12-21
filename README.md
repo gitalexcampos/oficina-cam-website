@@ -54,6 +54,6 @@ MIT. Contributions, translations, bug reports and reproducible machining example
 
 ## Video walkthroughs and roadmap
 
-Each language page embeds its corresponding narrated YouTube walkthrough using the privacy-enhanced player, lazy loading, a responsive 16:9 frame, and a direct YouTube fallback link. Video IDs and translated copy live in `content.mjs`.
+All three homepages use the same English demonstration. Set `demoVideoId` and localized copy in `content.mjs` and update the local cover and duration in `build.mjs` when changing videos. The poster is a regular link without JavaScript. Activating it creates the privacy-enhanced player. Portuguese and Spanish request the corresponding captions. The English page also loads the YouTube iframe API on activation to switch captions off at startup. Viewers can still use CC. If the API is unavailable, the player falls back to YouTube preferences.
 
 The short-term roadmap prioritizes faster calculations, lower memory use and reliability over new functionality. The current app imports STL, STEP, IGES, OBJ, DXF, SVG, PNG and JPEG.

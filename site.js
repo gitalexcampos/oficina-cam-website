@@ -103,7 +103,55 @@ function initClip(clip, dialog, preview) {
   };
 }
 
+// Omitting cc_load_policy can still enable captions based on YouTube preferences.
+// Set the initial state only. Leave the viewer's CC choice alone after playback starts.
+function startWithoutCaptions(frame) {
+  function attach() {
+    let started = false;
+    const hideCaptions = player => player.unloadModule?.('captions');
+    new window.YT.Player(frame, {events: {
+      onReady({target}) {
+        hideCaptions(target);
+        started = target.getPlayerState() === window.YT.PlayerState.PLAYING;
+      },
+      onStateChange({target, data}) {
+        if (started || data !== window.YT.PlayerState.PLAYING) return;
+        started = true;
+        hideCaptions(target);
+      },
+    }});
+  }
+  if (window.YT?.Player) return attach();
+  window.onYouTubeIframeAPIReady = attach;
+  const script = document.createElement('script');
+  script.src = 'https://www.youtube.com/iframe_api';
+  document.head.append(script);
+}
+
+function playDemo(event) {
+  // Keep the YouTube link usable without JavaScript and for new-tab clicks.
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const poster = event.currentTarget;
+  const player = document.createElement('iframe');
+  player.title = poster.getAttribute('aria-label');
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  const url = new URL(poster.dataset.player);
+  const english = document.documentElement.lang === 'en';
+  if (english) {
+    url.searchParams.set('enablejsapi','1');
+    url.searchParams.set('origin',location.origin);
+  }
+  player.src = url.href;
+  event.preventDefault();
+  poster.replaceWith(player);
+  player.focus({preventScroll: true});
+  if (english) startWithoutCaptions(player);
+}
+
 if (typeof document !== 'undefined') {
+  document.querySelector('.video-poster')?.addEventListener('click', playDemo);
   const menu = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('#navigation');
   menu?.addEventListener('click', () => {

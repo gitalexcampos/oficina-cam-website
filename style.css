@@ -116,3 +116,13 @@ dialog:has(.clip-toggle) img{width:calc(77vh * 8 / 5);aspect-ratio:8/5}
 @media(min-width:551px) and (max-width:720px){
  .download-grid{grid-template-columns:1fr}
 }
+.video-frame{width:100%;min-height:202px}
+.video-poster{display:grid;place-items:center;position:relative;width:100%;height:100%;background:#071019}
+.video-poster img{display:block;width:100%;height:100%;object-fit:contain}
+.video-poster svg{position:absolute;width:clamp(60px,10%,108px);height:auto;filter:drop-shadow(0 4px 14px #0008)}
+.video-poster rect{fill:#101e2df2;stroke:#ffffffa6;stroke-width:1.5}
+.video-poster path{fill:#fff}
+.video-poster:is(:hover,:focus-visible) rect{fill:var(--cyan);stroke:var(--cyan)}
+.video-poster:is(:hover,:focus-visible) path{fill:var(--night)}
+.video-poster:focus-visible{outline:4px solid var(--cyan);outline-offset:-5px}
+.video-poster time{position:absolute;bottom:3%;right:1.7%;background:#071019e6;color:white;border-radius:4px;padding:.15em .55em;font:600 clamp(.75rem,1.4vw,1rem)/1.5 system-ui,sans-serif}

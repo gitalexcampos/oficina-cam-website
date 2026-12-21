@@ -3,7 +3,7 @@ import {release096, version, guides096} from './release-096.mjs';
 import {release095,render095} from './release-095.mjs';
 import {guides} from './ebook-content.mjs';
 import {guideLink, promo, renderGuide, guideSitemap} from './ebook.mjs';
-import {content} from './content.mjs';
+import {content, demoVideoId} from './content.mjs';
 import {gallery090} from './gallery-090.mjs';
 import {release093} from './release-093.mjs';
 import {release091} from './release-091.mjs';
@@ -13,6 +13,15 @@ const app='https://app.oficinacam.com/';
 const repo='https://github.com/gitalexcampos/oficina-cam';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const github='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>';
+const watchUrl = 'https://www.youtube.com/watch?v=' + demoVideoId;
+function demoPlayer(lang) {
+ const params = new URLSearchParams({rel:'0', hl:lang, autoplay:'1', playsinline:'1'});
+ if (lang !== 'en') {
+  params.set('cc_load_policy','1');
+  params.set('cc_lang_pref',lang);
+ }
+ return esc(`https://www.youtube-nocookie.com/embed/${demoVideoId}?${params}`);
+}
 for(const [key,c] of Object.entries(content)){
  const url=base+(key==='en'?'':c.file),manual=app+(key==='pt'?'manual.html':`manual-${key}.html`);
  const update=release093[key],gallery=gallery090[key],current=release096[key];
@@ -38,7 +47,7 @@ for(const [key,c] of Object.entries(content)){
  };
  const schema={'@context':'https://schema.org','@graph':[{'@type':'SoftwareApplication',name:'Oficina CAM',applicationCategory:'DesignApplication',operatingSystem:'Web browser, Windows, macOS, Linux',description:c.description,url:app,downloadUrl:repo+'/releases/latest',isAccessibleForFree:true,license:repo+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:[update.indexed,...current.tools.map(x=>x[1]),...[...release095[key].features,...update.operations,...c.features].map(x=>x[0])],screenshot:[heroFile,workspaceFile,indexFile,simulationFile].map(file=>base+file),softwareVersion:version,releaseNotes:repo+'/releases/tag/v'+version,inLanguage:['en','pt-BR','es','de','it','fr','ru'],author:{'@type':'Person',name:'Alex Campos'}},{'@type':'WebPage',name:c.title,url,inLanguage:c.lang,description:c.description},{'@type':'FAQPage',mainEntity:c.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
  const html=`<!doctype html>
-<html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}"><meta name="theme-color" content="#101b23"><meta name="robots" content="index,follow"><link rel="canonical" href="${url}">${Object.entries(content).map(([k,v])=>`<link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:type" content="website"><meta property="og:site_name" content="Oficina CAM"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${c.lang.replace('-','_')}"><meta property="og:image" content="${base}${heroFile}"><meta property="og:image:alt" content="${esc(update.heroAlt)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="release-095.css"><link rel="stylesheet" href="release-096.css"><link rel="stylesheet" href="guide-pair.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script type="module" src="site.js?v=096"></script></head>
+<html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}"><meta name="theme-color" content="#101b23"><meta name="robots" content="index,follow"><link rel="canonical" href="${url}">${Object.entries(content).map(([k,v])=>`<link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:type" content="website"><meta property="og:site_name" content="Oficina CAM"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${c.lang.replace('-','_')}"><meta property="og:image" content="${base}${heroFile}"><meta property="og:image:alt" content="${esc(update.heroAlt)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=096-demo"><link rel="stylesheet" href="release-095.css"><link rel="stylesheet" href="release-096.css"><link rel="stylesheet" href="guide-pair.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script type="module" src="site.js?v=096-demo"></script></head>
 <body id="top" data-language="${key}"><a class="skip" href="#main">${c.skip}</a>
 <header class="header"><div class="shell header-inner"><a class="brand" href="${c.file}" aria-label="Oficina CAM"><img src="logo.svg" width="38" height="38" alt=""><span>OFICINA<span class="brand-light"> CAM</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">${c.menu} <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="${c.menu}">${c.nav.map((n,i)=>`<a href="#${['whats-new','toolpaths','features','downloads'][i]}">${n}</a>`).join('')}${guideLink(key)}</nav><div class="header-actions"><label class="language"><span class="sr-only">${c.language}</span><select aria-label="${c.language}">${Object.entries(content).map(([k,v])=>`<option value="${v.file}" ${k===key?'selected':''}>${{en:'EN',pt:'PT',es:'ES'}[k]}</option>`).join('')}</select></label>${btn(c.web,app,'primary top-cta')}</div></div></header>
 <main id="main">
@@ -101,7 +110,19 @@ ${render095(key, manual)}
   <details class="previous-release"><summary>${update.history}</summary><p>${['0.95.0','0.94.0','0.93.0','0.92.0','0.91.0','0.90.0'].map(v=>`<a class="text-link" href="${repo}/releases/tag/v${v}">Oficina CAM ${v}</a>`).join(' · ')}</p></details>
  </div>
 </section>
-<section class="section video-section" id="demo" aria-labelledby="demo-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow">${c.videoEye}</p><h2 id="demo-title">${c.videoTitle}</h2></div><p>${c.videoText}</p></div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${c.videoId}?rel=0&amp;hl=${key==='pt'?'pt-BR':key}" title="${esc(c.videoLabel)}" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="caption"><a class="text-link" href="https://www.youtube.com/watch?v=${c.videoId}">${c.videoLink}</a></p></div></section>
+<section class="section video-section" id="demo" aria-labelledby="demo-title">
+ <div class="shell">
+  <div class="section-heading"><div><p class="eyebrow">${c.videoEye}</p><h2 id="demo-title">${c.videoTitle}</h2></div><p>${c.videoText}</p></div>
+  <div class="video-frame">
+   <a class="video-poster" href="${watchUrl}" data-player="${demoPlayer(c.lang)}" aria-label="${esc(c.videoLabel)}">
+    <img src="assets/demo-096.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <svg viewBox="0 0 92 64" aria-hidden="true"><rect x="1" y="1" width="90" height="62" rx="16"/><path d="M37 17 63 32 37 47Z"/></svg>
+    <time datetime="PT3M31S">3:31</time>
+   </a>
+  </div>
+  <p class="caption"><a class="text-link" href="${watchUrl}">${c.videoLink}</a></p>
+ </div>
+</section>
 <section class="section privacy-section" id="privacy" aria-labelledby="privacy-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow">${c.privacyEye}</p><h2 id="privacy-title">${c.privacyTitle}</h2></div><p>${c.privacyLead}</p></div><div class="privacy-grid">${c.privacyCards.map(([title,text])=>`<article><h3>${title}</h3><p>${text}</p></article>`).join('')}</div><details class="privacy-connections"><summary>${c.privacyConnectionsTitle}</summary><p>${c.privacyConnections}</p></details></div></section>
 <section class="section strategies" id="toolpaths">
  <div class="shell">

@@ -64,6 +64,28 @@ for(const language of Object.keys(content)) test(`${language}: both full-window 
     assert.ok(gif.includes('NETSCAPE2.0'));
   }
 });
+test('the demo uses one local cover and a click-only player with localized captions',()=>{
+  const cover=fs.readFileSync(new URL('assets/demo-096.jpg',import.meta.url));
+  assert.equal(cover.readUInt16BE(0),0xffd8);
+  assert.ok(cover.length<350000);
+  for(const [key,c] of Object.entries(content)){
+    const html=fs.readFileSync(new URL(c.file,import.meta.url),'utf8');
+    const demo=html.split('id="demo"')[1].split('</section>')[0];
+    assert.doesNotMatch(html,/<iframe\b|<(?:img|script|link)\b[^>]*https?:\/\/[^" ]*(?:youtube|ytimg)\./i);
+    assert.match(demo,/<img src="assets\/demo-096\.jpg"[^>]+loading="lazy"/);
+    const watch='https://www.youtube.com/watch?v=hsHKA9vEAYA';
+    assert.ok(demo.includes(`class="video-poster" href="${watch}"`));
+    assert.ok(demo.includes(`href="${watch}">${c.videoLink}</a>`));
+    assert.ok(demo.includes(`aria-label="${c.videoLabel}"`));
+    const url=new URL(demo.match(/data-player="([^"]+)"/)[1].replaceAll('&amp;','&'));
+    assert.equal(url.origin+url.pathname,'https://www.youtube-nocookie.com/embed/hsHKA9vEAYA');
+    assert.equal(url.searchParams.get('hl'),c.lang);
+    assert.equal(url.searchParams.get('autoplay'),'1');
+    assert.equal(url.searchParams.get('playsinline'),'1');
+    assert.equal(url.searchParams.get('cc_load_policy'),key==='en'?null:'1');
+    assert.equal(url.searchParams.get('cc_lang_pref'),key==='en'?null:c.lang);
+  }
+});
 for(const [language,c] of Object.entries(content)) test(`${language}: complete localized page, SEO, images and latest-release fallback`,()=>{
   assert.deepEqual(Object.keys(c).sort(),Object.keys(content.en).sort());
   assert.deepEqual(c.strategies.map(([id])=>id),['face','contours2d','adaptive2d','profile2d','adaptive3d','parallel','drilling']);
