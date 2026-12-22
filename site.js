@@ -34,6 +34,36 @@ export function resolveInstallers(release) {
   return { version: release.tag_name, links };
 }
 
+const countKeys = ['windows', 'macos', 'linux', 'total'];
+
+export function formatDownloads(data, locale) {
+  if (!countKeys.every(key => Number.isSafeInteger(data?.[key]) && data[key] >= 0)
+      || !data.total || data.total !== data.windows + data.macos + data.linux) {
+    throw new Error('Invalid installer counts');
+  }
+  const number = new Intl.NumberFormat(locale);
+  return Object.fromEntries(countKeys.map(key => [key, number.format(data[key])]));
+}
+
+// The optional count has no dependencies on the latest-release lookup.
+async function loadInstallerCounts() {
+  const panel = document.getElementById('installer-stats');
+  if (!panel) return;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch('https://raw.githubusercontent.com/gitalexcampos/oficina-cam/download-stats/downloads.json', {
+      signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer'
+    });
+    if (!response.ok) return;
+    const counts = formatDownloads(await response.json(), document.documentElement.lang);
+    for (const key of countKeys) panel.querySelector('[data-count="' + key + '"]').textContent = counts[key];
+    panel.hidden = false;
+  } catch {
+    // If the data source is unavailable, keep the installers visible without a counter.
+  } finally { clearTimeout(timeout); }
+}
+
 async function loadDownloads() {
   const status = document.querySelector('#release-status');
   const buttons = [...document.querySelectorAll('[data-asset]')];
@@ -201,4 +231,5 @@ if (typeof document !== 'undefined') {
     });
   }
   loadDownloads();
+  loadInstallerCounts();
 }

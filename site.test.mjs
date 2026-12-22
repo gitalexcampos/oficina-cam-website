@@ -6,7 +6,20 @@ import {release097, version as currentVersion} from './release-097.mjs';
 import {release093} from './release-093.mjs';
 import {gallery090} from './gallery-090.mjs';
 import {content} from './content.mjs';
-import {resolveInstallers} from './site.js';
+import {resolveInstallers, formatDownloads} from './site.js';
+
+test('installer totals are localized, consistent and separate from release links', () => {
+  const counts = {windows:1504, macos:171, linux:458, total:2133};
+  assert.equal(formatDownloads(counts, 'en').total, '2,133');
+  assert.equal(formatDownloads(counts, 'pt-BR').total, '2.133');
+  for (const invalid of [null, {}, {...counts, total:5180}, {...counts, linux:'458'}, {...counts, macos:-1, total:1961}])
+    assert.throws(() => formatDownloads(invalid, 'en'));
+  for (const file of ['index.html', 'pt.html', 'es.html']) {
+    const html = fs.readFileSync(new URL(file, import.meta.url), 'utf8');
+    assert.match(html, /id="installer-stats" hidden/);
+    for (const key of Object.keys(counts)) assert.equal(html.split('data-count="'+key+'"').length, 2);
+  }
+});
 
 function release(version='v123.4.5') {
   const names=['windows-x64.exe','windows-x64.msi','macos-arm64.dmg','macos-x64.dmg','linux-x64.AppImage','linux-x64.deb'];
