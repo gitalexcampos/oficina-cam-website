@@ -1,4 +1,37 @@
-export const version = '0.97.0';
+export const version = '0.97.1';
+
+export const release0971 = {
+  en: {
+    title: 'Export by tool, keep the cutting order',
+    intro: 'Select the XYZ operations in one setup and choose one file per tool. Oficina CAM groups consecutive cuts that use the same tool and numbers the files in machining order.',
+    guide: 'Export by tool',
+    example: 'DDCS 4.1 · Three programs, two tools',
+    sequence: ['3D Roughing', '3D Parallel', '2D Contour'],
+    note: 'T1 returns for the final contour. Download a ZIP in the browser or choose a folder in the desktop app.',
+    language: 'Oficina CAM in Turkish',
+    languageText: 'Select Türkçe at startup or in the top bar. The illustrated manual is now available in Turkish too.'
+  },
+  pt: {
+    title: 'Exporte por ferramenta na ordem de usinagem',
+    intro: 'Selecione as operações XYZ de uma configuração e escolha um arquivo por ferramenta. O Oficina CAM agrupa os cortes consecutivos que usam a mesma ferramenta e numera os arquivos na ordem de execução.',
+    guide: 'Exportar por ferramenta',
+    example: 'DDCS 4.1 · Três programas, duas ferramentas',
+    sequence: ['Desbaste 3D', 'Paralelo 3D', 'Contorno 2D'],
+    note: 'A T1 volta para o contorno final. No navegador, baixe um ZIP. No aplicativo desktop, escolha a pasta de destino.',
+    language: 'Oficina CAM em turco',
+    languageText: 'Selecione Türkçe na abertura ou na barra superior. O manual ilustrado também está disponível em turco.'
+  },
+  es: {
+    title: 'Exporta por herramienta en el orden de mecanizado',
+    intro: 'Selecciona las operaciones XYZ de una configuración y elige un archivo por herramienta. Oficina CAM agrupa los cortes consecutivos que usan la misma herramienta y numera los archivos en el orden de ejecución.',
+    guide: 'Exportar por herramienta',
+    example: 'DDCS 4.1 · Tres programas, dos herramientas',
+    sequence: ['Desbaste 3D', 'Paralelo 3D', 'Contorno 2D'],
+    note: 'La T1 vuelve para el contorno final. En el navegador, descarga un ZIP. En la aplicación de escritorio, elige una carpeta de destino.',
+    language: 'Oficina CAM en turco',
+    languageText: 'Elige Türkçe al iniciar la aplicación o en la barra superior. El manual ilustrado también está disponible en turco.'
+  }
+};
 
 export const release097 = {
   en: {
@@ -16,7 +49,7 @@ export const release097 = {
     matrix: 'Check CPS compatibility',
     feature: ['Custom post-processors', 'Create an .ofpost profile visually or import a compatible Fusion .cps script. Test a sample and compare the output before exporting.'],
     faq: 'Oficina CAM has ten native XYZ posts. GRBL 1.1 uses one tool per file. Estlcam also defaults to one tool and offers experimental M6 tool changes. Mach3, Mach4, LinuxCNC, FluidNC, DDCS 3.1 and MASSO G3 support indexed and continuous A-axis motion. DDCS 4.1 and DDCS Expert support indexing only. FANUC and SINUMERIK are editable XYZ examples. UCCNC is available through a compatible .cps file.',
-    read: 'Read the 0.97.0 manual',
+    read: 'Read the 0.97.1 manual',
     strategies: {
       contours2d: 'Clear one pocket at a time or cut by layer. Set entry and exit points per pocket. A flat STEP floor supplies the profile, depth and islands.',
       adaptive3d: 'Rough by pocket or layer. Choose standard, adaptive, trochoidal or automatic clearing and check helical entries and exits in simulation.',
@@ -39,7 +72,7 @@ export const release097 = {
     matrix: 'Conferir compatibilidade CPS',
     feature: ['Pós-processadores personalizados', 'Crie um perfil .ofpost no editor visual ou importe um script .cps compatível do Fusion. Teste um exemplo e compare os resultados antes de exportar.'],
     faq: 'O Oficina CAM tem dez pós nativos para XYZ. O GRBL 1.1 usa uma ferramenta por arquivo. O Estlcam também começa com uma ferramenta e oferece troca experimental com M6. Mach3, Mach4, LinuxCNC, FluidNC, DDCS 3.1 e MASSO G3 aceitam eixo A indexado e contínuo. DDCS 4.1 e DDCS Expert aceitam apenas indexação. FANUC e SINUMERIK são exemplos XYZ editáveis. Para o UCCNC, importe um .cps compatível.',
-    read: 'Consultar o manual da 0.97.0',
+    read: 'Consultar o manual da 0.97.1',
     strategies: {
       contours2d: 'Desbaste por cavidade ou por camada e defina a entrada e a saída de cada bolsão. No STEP, selecione um fundo plano para obter o contorno, a profundidade e as ilhas.',
       adaptive3d: 'Desbaste por cavidade ou por camada. Escolha a estratégia comum, adaptativa, trocoidal ou automática e confira as entradas em hélice e as saídas na simulação.',
@@ -62,7 +95,7 @@ export const release097 = {
     matrix: 'Consultar compatibilidad con CPS',
     feature: ['Posprocesadores personalizados', 'Crea un perfil .ofpost con el editor visual o importa un script .cps compatible de Fusion. Prueba un ejemplo y compara el resultado antes de exportar.'],
     faq: 'Oficina CAM cuenta con diez posprocesadores nativos para XYZ. GRBL 1.1 usa una herramienta por archivo. Estlcam también empieza con una herramienta y ofrece el cambio experimental con M6. Mach3, Mach4, LinuxCNC, FluidNC, DDCS 3.1 y MASSO G3 admiten el eje A indexado y continuo. DDCS 4.1 y DDCS Expert solo permiten indexación. FANUC y SINUMERIK son ejemplos XYZ editables. Para UCCNC, importa un .cps compatible.',
-    read: 'Consultar el manual de la versión 0.97.0',
+    read: 'Consultar el manual de la versión 0.97.1',
     strategies: {
       contours2d: 'Desbasta por cavidad o por capa y marca la entrada y la salida de cada cajera. Selecciona un fondo plano STEP para obtener el contorno, la profundidad y las islas.',
       adaptive3d: 'Desbasta por cavidad o por capa. Elige el desbaste convencional, adaptativo, trocoidal o automático y comprueba las entradas helicoidales y las salidas en la simulación.',

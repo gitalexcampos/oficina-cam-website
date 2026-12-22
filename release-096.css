@@ -34,3 +34,18 @@
  .release-096 figcaption{font-size:.81rem}
  .release-highlights a{overflow-wrap:anywhere}
 }
+
+.program-order{background:#192c38;padding:clamp(18px,3vw,36px);border:1px solid #3d515e;border-radius:10px}
+.program-order h3,.turkish-guide h3{font-size:1.15rem;line-height:1.35}
+.program-order ol{margin:20px 0;padding:0;list-style:none}
+.program-order li{display:flex;align-items:center;gap:16px;padding:14px 0;font-weight:600;border-top:1px solid #3d515e}
+.program-order li:last-child{border-bottom:1px solid #3d515e}
+.program-order li span,.program-order li b{font:700 .95rem Consolas,monospace}
+.program-order li span{color:var(--muted)}
+.program-order li b{padding:5px 10px;color:var(--night);background:var(--green);border-radius:4px}
+.program-order li:nth-child(2) b{background:var(--cyan)}
+.program-order p,.turkish-guide p{color:#bed0db;line-height:1.55;margin:0}
+.turkish-guide{display:flex;align-items:center;gap:24px;justify-content:space-between;padding:26px 0;border-block:1px solid #405767;margin:clamp(32px,5vw,72px) 0}
+.turkish-guide p{margin-top:6px}
+.turkish-guide a{flex:none}
+@media(max-width:700px){.turkish-guide{flex-direction:column;align-items:flex-start;gap:12px}}

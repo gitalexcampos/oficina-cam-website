@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {release096, guides096} from './release-096.mjs';
-import {release097, version as currentVersion} from './release-097.mjs';
+import {release097, release0971, version as currentVersion} from './release-097.mjs';
 import {release093} from './release-093.mjs';
 import {gallery090} from './gallery-090.mjs';
 import {content} from './content.mjs';
@@ -29,7 +29,7 @@ function release(version='v123.4.5') {
   })};
 }
 test('finds all six installers from the returned stable release without pinning a version',()=>{
-  for(const version of ['v0.97.0','v0.96.0','v0.95.0','v0.94.0','v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
+  for(const version of ['v0.97.1','v0.97.0','v0.96.0','v0.95.0','v0.94.0','v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
     const result=resolveInstallers(release(version));
     assert.equal(result.version,version);
     assert.equal(Object.keys(result.links).length,6);
@@ -118,7 +118,7 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.ok(html.includes('/releases/tag/v0.90.0'));
   for(const version of ['0.96.0','0.95.0','0.94.0','0.93.0','0.92.0','0.91.0'])assert.ok(html.includes('/releases/tag/v'+version));
   assert.doesNotMatch(html,/#novidades-0\d+/);
-  for(const code of ['pt','en','es','de','it','fr'])assert.ok(html.includes('https://app.oficinacam.com/manual'+(code==='pt'?'':'-'+code)+'.html"'));
+  for(const code of ['pt','en','es','de','it','fr','tr'])assert.ok(html.includes('https://app.oficinacam.com/manual'+(code==='pt'?'':'-'+code)+'.html"'));
   assert.doesNotMatch(html.split('id="roadmap"')[1].split('</section>')[0],/3D Adaptive Clearing|Desbaste Adaptativo 3D/i);
   const strategyIds=[...c.strategies,...gallery090[language].newOps,...release096[language].tools].map(([id])=>id);
   assert.equal(strategyIds.length,17);
@@ -166,7 +166,9 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   assert.equal(software.releaseNotes,'https://github.com/gitalexcampos/oficina-cam/releases/tag/v'+currentVersion);
   assert.equal(software.downloadUrl,'https://github.com/gitalexcampos/oficina-cam/releases/latest');
   for(const [title] of release097[language].highlights)assert.ok(software.featureList.includes(title));
-  assert.equal(software.inLanguage.length,7);
+  assert.deepEqual(software.inLanguage,['en','pt-BR','es','de','it','fr','ru','tr']);
+  assert.ok(software.featureList.includes(release0971[language].language));
+  assert.ok(software.featureList.includes(release0971[language].title));
   assert.deepEqual(software.screenshot,featured.map(file=>'https://www.oficinacam.com/'+file));
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   for(const [,target] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(target),target);
@@ -196,7 +198,12 @@ for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book link
   assert.deepEqual(Object.keys(release097[lang]).sort(),Object.keys(release097.en).sort());
   for(const feature of ['0.97.0','G53','G28','M00','M6','Estlcam','UCCNC','Mach3Mill','GRBL','Fusion','.cps','44253',release097[lang].title]) assert.ok(recent.includes(feature),feature);
   assert.ok(!recent.includes('0.96.0'));
-  assert.match(html,/OFICINA CAM 0\.97\.0  \/ /);
+  assert.ok(html.includes('OFICINA CAM '+currentVersion+'  / '));
+  const patch=release0971[lang];
+  assert.deepEqual(Object.keys(patch).sort(),Object.keys(release0971.en).sort());
+  for(const token of [currentVersion,patch.title,patch.language,'ZIP','Türkçe','/releases/tag/v0.97.0','/releases/tag/v'+currentVersion,'/manual-tr.html','/manual'+(lang==='pt'?'':'-'+lang)+'.html#gcode-por-ferramenta'])assert.ok(recent.includes(token),token);
+  assert.deepEqual([...recent.matchAll(/<b>(T[12])<\/b>([^<]*)<\/li>/g)].map(m=>[m[1],m[2]]),patch.sequence.map((name,i)=>[i===1?'T2':'T1',name]));
+  assert.match(html,/<a lang="tr" hreflang="tr" href="https:\/\/app\.oficinacam\.com\/manual-tr.html">Türkçe<\/a>/);
   assert.ok(html.includes('.ofpost'));
   assert.ok(html.includes(release097[lang].read));
   assert.ok(html.includes('id="holes"'));

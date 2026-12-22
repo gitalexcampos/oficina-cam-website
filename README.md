@@ -22,7 +22,9 @@ Open http://localhost:4180. Edit `content.mjs` and the `release-*.mjs` files for
 
 ## Current release
 
-The 0.97 highlights link to the experimental CPS import guide, the tested XYZ profiles, safe retracts, native Estlcam settings and lead-in and lead-out controls. Localized screenshots show the Oficina CAM UCCNC example with and without line numbers. The three homepages retain 17 machining examples, the visual .ofpost editor, the FANUC walkthrough and the earlier 0.96 video. The screenshots show software previews. They do not validate a physical machine.
+The 0.97.1 highlights illustrate a three-file T1 → T2 → T1 sequence, explain the web ZIP and desktop folder choices, and link to the new Turkish edition of the manual. The app has eight interface languages and seven illustrated manuals.
+
+The 0.97.0 highlights link to the experimental CPS import guide, the tested XYZ profiles, safe retracts, native Estlcam settings and lead-in and lead-out controls. Localized screenshots show the Oficina CAM UCCNC example with and without line numbers. The three homepages retain 17 machining examples, the visual .ofpost editor, the FANUC walkthrough and the earlier 0.96 video. The screenshots show software previews. They do not validate a physical machine.
 
 ## Latest desktop installers
 
