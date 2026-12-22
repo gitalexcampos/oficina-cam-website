@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {release096, guides096} from './release-096.mjs';
+import {release097, version as currentVersion} from './release-097.mjs';
 import {release093} from './release-093.mjs';
 import {gallery090} from './gallery-090.mjs';
 import {content} from './content.mjs';
@@ -15,7 +16,7 @@ function release(version='v123.4.5') {
   })};
 }
 test('finds all six installers from the returned stable release without pinning a version',()=>{
-  for(const version of ['v0.96.0','v0.95.0','v0.94.0','v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
+  for(const version of ['v0.97.0','v0.96.0','v0.95.0','v0.94.0','v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
     const result=resolveInstallers(release(version));
     assert.equal(result.version,version);
     assert.equal(Object.keys(result.links).length,6);
@@ -35,7 +36,7 @@ test('does not use signatures, stale versions, foreign hosts or prereleases',()=
   assert.throws(()=>resolveInstallers({...r,draft:true}));
 });
 test('incomplete and modified installer links keep the stable release fallback',()=>{
-  const r=release('v0.96.0');
+  const r=release('v'+currentVersion);
   r.assets[0].state='starter';
   r.assets[1].size=0;
   r.assets[2].browser_download_url+='?other';
@@ -148,7 +149,10 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
   const structured=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   const software=structured['@graph'][0];
   assert.equal(software.offers.price,'0');
-  assert.equal(software.softwareVersion,'0.96.0');
+  assert.equal(software.softwareVersion,currentVersion);
+  assert.equal(software.releaseNotes,'https://github.com/gitalexcampos/oficina-cam/releases/tag/v'+currentVersion);
+  assert.equal(software.downloadUrl,'https://github.com/gitalexcampos/oficina-cam/releases/latest');
+  for(const [title] of release097[language].highlights)assert.ok(software.featureList.includes(title));
   assert.equal(software.inLanguage.length,7);
   assert.deepEqual(software.screenshot,featured.map(file=>'https://www.oficinacam.com/'+file));
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
@@ -164,7 +168,7 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
 const read=file=>fs.readFileSync(new URL(file,import.meta.url),'utf8');
 const bookPages=['ebook.html','ebook-pt.html'];
 const map=read('sitemap.xml');
-for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book links and localized 0.96 highlights',()=>{
+for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book links and localized 0.97 highlights',()=>{
   const html=read(c.file);
   const target=bookPages[Number(lang==='pt')];
   const callout=html.split('id="ebook"')[1].split('</section>')[0];
@@ -176,12 +180,22 @@ for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book link
   if(lang==='es') assert.match(callout,/Ver la guía en inglés/);
   assert.ok(!html.includes('pay.hotmart.com'));
   const recent=html.split('id="whats-new"')[1].split('</section>')[0];
-  for(const feature of ['0.96.0','MASSO G3','FANUC','M00','Estlcam','.ofpost','#holes']) assert.ok(recent.includes(feature),feature);
-  assert.ok(!recent.includes('0.95.0'));
-  assert.match(html,/OFICINA CAM 0\.96\.0  \/ /);
+  assert.deepEqual(Object.keys(release097[lang]).sort(),Object.keys(release097.en).sort());
+  for(const feature of ['0.97.0','G53','G28','M00','M6','Estlcam','UCCNC','Mach3Mill','GRBL','Fusion','.cps','44253',release097[lang].title]) assert.ok(recent.includes(feature),feature);
+  assert.ok(!recent.includes('0.96.0'));
+  assert.match(html,/OFICINA CAM 0\.97\.0  \/ /);
+  assert.ok(html.includes('.ofpost'));
+  assert.ok(html.includes(release097[lang].read));
+  assert.ok(html.includes('id="holes"'));
+  assert.ok(recent.includes('screenshots/cps-'+lang+'.jpg'));
+  const screenshot=fs.readFileSync(new URL('screenshots/cps-'+lang+'.jpg',import.meta.url));
+  assert.equal(screenshot.readUInt16BE(),0xffd8);
+  assert.ok(screenshot.length>5000 && screenshot.length<700000);
+  for(const body of Object.values(release097[lang].strategies))assert.ok(html.includes(body));
   const setups=html.split('id="setups"')[1].split('</section>')[0];
   for(const feature of ['G54','G55','32','LinuxCNC','FluidNC'])assert.ok(setups.includes(feature),feature);
   const manual='https://app.oficinacam.com/manual'+(lang==='pt'?'':'-'+lang)+'.html#';
+  for(const anchor of ['pos-editor-cps','pos-editor-cps-xyz','pos-editor-retracoes','gcode-estlcam','operacoes-ligacoes']) assert.ok(recent.includes(manual+anchor),anchor);
   for(const anchor of [...Object.values(guides096),'pos-fanuc','pos-codigos','pos-operacoes','novidades'])assert.ok(html.includes(manual+anchor),anchor);
   assert.ok(html.includes('screenshots/fanuc-'+lang+'.jpg'));
   assert.equal(release096[lang].tools.length,5);

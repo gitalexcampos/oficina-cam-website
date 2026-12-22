@@ -6,6 +6,8 @@
 .release-focus figcaption{display:flex;align-items:center;gap:12px;margin-top:14px;color:#c3d6de;font-size:.92rem}
 .release-focus .actions{gap:18px 24px}
 .release-096 .section-lead,.release-highlights p{color:#bed0db}
+.release-096 .caption{color:#bed0db;margin-top:32px;padding-top:18px;border-top:1px solid #405767}
+.release-096 .caption a{display:inline-block;margin-left:.25em}
 .release-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,4vw,60px);margin-top:62px}
 .release-highlights article{display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid #405767;padding-top:22px}
 .release-highlights h3{font-size:1.28rem;line-height:1.3}

@@ -18,11 +18,11 @@ npm test
 python -m http.server 4180
 ```
 
-Open http://localhost:4180. Edit `content.mjs`, `release-096.mjs`, `release-095.mjs` and `release-093.mjs` for English, Portuguese and Spanish copy, `build.mjs` for HTML, `style.css` for presentation, and `site.js` for interactions. Run the build and commit the generated HTML, sitemap and robots.txt together with the source changes. GitHub Pages serves the `main` branch root.
+Open http://localhost:4180. Edit `content.mjs` and the `release-*.mjs` files for English, Portuguese and Spanish copy, `build.mjs` for HTML, `style.css` for presentation, and `site.js` for interactions. Run the build and commit the generated HTML, sitemap and robots.txt together with the source changes. GitHub Pages serves the `main` branch root.
 
 ## Current release
 
-The 0.96 highlights link to the matching sections of each illustrated manual. The three homepages include 17 machining examples, the custom post library and the FANUC walkthrough. New localized captures show bore milling, screw seats, thread milling, rigid tapping and 2D chamfer on synthetic plates. The screenshots show toolpaths or simulations, not physical machine tests.
+The 0.97 highlights link to the experimental CPS import guide, the tested XYZ profiles, safe retracts, native Estlcam settings and lead-in and lead-out controls. Localized screenshots show the Oficina CAM UCCNC example with and without line numbers. The three homepages retain 17 machining examples, the visual .ofpost editor, the FANUC walkthrough and the earlier 0.96 video. The screenshots show software previews. They do not validate a physical machine.
 
 ## Latest desktop installers
 
