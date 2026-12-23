@@ -1,4 +1,4 @@
-export const version = '0.98.0';
+export const version = '0.99.0';
 
 export const release0971 = {
   en: {
@@ -48,8 +48,8 @@ export const release097 = {
     compatibility: 'XYZ profiles tested with Estlcam, UCCNC, Mach3Mill and GRBL posts, revision 44253. Compatible XY arcs are optional. Verify the program on your controller.',
     matrix: 'Check CPS compatibility',
     feature: ['Custom post-processors', 'Create an .ofpost profile or use a compatible Autodesk Fusion .cps script (experimental).', ['Using CPS scripts', 'pos-editor-cps']],
-    faq: 'Oficina CAM has ten native XYZ posts. GRBL 1.1 uses one tool per file. Estlcam also defaults to one tool and offers experimental M6 tool changes. Mach3, Mach4, LinuxCNC, FluidNC, DDCS 3.1 and MASSO G3 support indexed and continuous A-axis motion. DDCS 4.1 and DDCS Expert support indexing only. FANUC and SINUMERIK are editable XYZ examples. UCCNC is available through a compatible .cps file.',
-    read: 'Read the 0.98.0 manual',
+    faq: 'Oficina CAM has ten native XYZ posts. GRBL 1.1 uses one tool per file. Estlcam also defaults to one tool and offers experimental M6 tool changes. Mach3, Mach4, LinuxCNC, FluidNC and MASSO G3 support indexed and continuous A/B motion. Verify the configured output letter for DDCS 3.1. DDCS 4.1 and DDCS Expert support indexing only. FANUC and SINUMERIK are editable XYZ examples. UCCNC is available through a compatible .cps file.',
+    read: 'Read the 0.99.0 manual',
     strategies: {
       contours2d: 'Clear one pocket at a time or cut by layer. Set entry and exit points per pocket. A flat STEP floor supplies the profile, depth and islands.',
       adaptive3d: 'Rough by pocket or layer. Choose standard, adaptive, trochoidal or automatic clearing and check helical entries and exits in simulation.',
@@ -71,8 +71,8 @@ export const release097 = {
     compatibility: 'Perfis XYZ testados com os pós Estlcam, UCCNC, Mach3Mill e GRBL na revisão 44253. Os arcos XY compatíveis são opcionais. Confira o programa no seu controlador.',
     matrix: 'Conferir compatibilidade CPS',
     feature: ['Pós-processadores personalizados', 'Crie um perfil .ofpost ou use um script .cps compatível com o Autodesk Fusion (experimental).', ['Como usar scripts CPS', 'pos-editor-cps']],
-    faq: 'O Oficina CAM tem dez pós nativos para XYZ. O GRBL 1.1 usa uma ferramenta por arquivo. O Estlcam também começa com uma ferramenta e oferece troca experimental com M6. Mach3, Mach4, LinuxCNC, FluidNC, DDCS 3.1 e MASSO G3 aceitam eixo A indexado e contínuo. DDCS 4.1 e DDCS Expert aceitam apenas indexação. FANUC e SINUMERIK são exemplos XYZ editáveis. Para o UCCNC, importe um .cps compatível.',
-    read: 'Consultar o manual da 0.98.0',
+    faq: 'O Oficina CAM tem dez pós nativos para XYZ. O GRBL 1.1 usa uma ferramenta por arquivo. O Estlcam também começa com uma ferramenta e oferece troca experimental com M6. Mach3, Mach4, LinuxCNC, FluidNC e MASSO G3 aceitam A/B indexado e contínuo. No DDCS 3.1, confira a letra de saída configurada. DDCS 4.1 e DDCS Expert aceitam apenas indexação. FANUC e SINUMERIK são exemplos XYZ editáveis. Para o UCCNC, importe um .cps compatível.',
+    read: 'Consultar o manual da 0.99.0',
     strategies: {
       contours2d: 'Desbaste por cavidade ou por camada e defina a entrada e a saída de cada bolsão. No STEP, selecione um fundo plano para obter o contorno, a profundidade e as ilhas.',
       adaptive3d: 'Desbaste por cavidade ou por camada. Escolha a estratégia comum, adaptativa, trocoidal ou automática e confira as entradas em hélice e as saídas na simulação.',
@@ -94,8 +94,8 @@ export const release097 = {
     compatibility: 'Perfiles XYZ probados con los posprocesadores Estlcam, UCCNC, Mach3Mill y GRBL de la revisión 44253. Los arcos XY compatibles son opcionales. Comprueba el programa en tu controlador.',
     matrix: 'Consultar compatibilidad con CPS',
     feature: ['Posprocesadores personalizados', 'Crea un perfil .ofpost o usa un script .cps compatible con Autodesk Fusion (experimental).', ['Cómo usar scripts CPS', 'pos-editor-cps']],
-    faq: 'Oficina CAM cuenta con diez posprocesadores nativos para XYZ. GRBL 1.1 usa una herramienta por archivo. Estlcam también empieza con una herramienta y ofrece el cambio experimental con M6. Mach3, Mach4, LinuxCNC, FluidNC, DDCS 3.1 y MASSO G3 admiten el eje A indexado y continuo. DDCS 4.1 y DDCS Expert solo permiten indexación. FANUC y SINUMERIK son ejemplos XYZ editables. Para UCCNC, importa un .cps compatible.',
-    read: 'Consultar el manual de la versión 0.98.0',
+    faq: 'Oficina CAM cuenta con diez posprocesadores nativos para XYZ. GRBL 1.1 usa una herramienta por archivo. Estlcam también empieza con una herramienta y ofrece el cambio experimental con M6. Mach3, Mach4, LinuxCNC, FluidNC y MASSO G3 admiten A/B indexado y continuo. En DDCS 3.1, compruebe la letra de salida configurada. DDCS 4.1 y DDCS Expert solo permiten indexación. FANUC y SINUMERIK son ejemplos XYZ editables. Para UCCNC, importa un .cps compatible.',
+    read: 'Consultar el manual de la versión 0.99.0',
     strategies: {
       contours2d: 'Desbasta por cavidad o por capa y marca la entrada y la salida de cada cajera. Selecciona un fondo plano STEP para obtener el contorno, la profundidad y las islas.',
       adaptive3d: 'Desbasta por cavidad o por capa. Elige el desbaste convencional, adaptativo, trocoidal o automático y comprueba las entradas helicoidales y las salidas en la simulación.',

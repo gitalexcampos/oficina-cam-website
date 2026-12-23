@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {release096, guides096} from './release-096.mjs';
 import {release097, release0971} from './release-097.mjs';
-import {release098, version as currentVersion} from './release-098.mjs';
+import {release098} from './release-098.mjs';
+import {release099, version as currentVersion} from './release-099.mjs';
 import {release093} from './release-093.mjs';
 import {gallery090} from './gallery-090.mjs';
 import {content} from './content.mjs';
@@ -30,7 +31,7 @@ function release(version='v123.4.5') {
   })};
 }
 test('finds all six installers from the returned stable release without pinning a version',()=>{
-  for(const version of ['v0.98.0','v0.97.1','v0.97.0','v0.96.0','v0.95.0','v0.94.0','v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
+  for(const version of ['v0.99.0','v0.98.0','v0.97.1','v0.97.0','v0.96.0','v0.95.0','v0.94.0','v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
     const result=resolveInstallers(release(version));
     assert.equal(result.version,version);
     assert.equal(Object.keys(result.links).length,6);
@@ -201,6 +202,7 @@ for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book link
   assert.ok(!recent.includes('0.96.0'));
   assert.ok(html.includes('OFICINA CAM '+currentVersion+'  / '));
   for (const feature of [release098[lang].title,release098[lang].ramp,'1/4 in','#unidades','#contorno-externo-rampa']) assert.ok(recent.includes(feature),feature);
+  for (const feature of [release099[lang].title,release099[lang].axis,release099[lang].tr,'#quatro-orientacao','#contorno-externo-chanfro-lados','/releases/tag/v0.98.0']) assert.ok(recent.includes(feature),feature);
   const patch=release0971[lang];
   assert.deepEqual(Object.keys(patch).sort(),Object.keys(release0971.en).sort());
   for(const token of [currentVersion,patch.title,patch.language,'ZIP','Türkçe','/releases/tag/v0.97.0','/releases/tag/v'+currentVersion,'/manual-tr.html','/manual'+(lang==='pt'?'':'-'+lang)+'.html#gcode-por-ferramenta'])assert.ok(recent.includes(token),token);

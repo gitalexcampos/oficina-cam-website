@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import {release096, guides096} from './release-096.mjs';
 import {release097, release0971} from './release-097.mjs';
-import {release098, version} from './release-098.mjs';
+import {release098} from './release-098.mjs';
+import {release099, version} from './release-099.mjs';
 import {release095,render095} from './release-095.mjs';
 import {guides} from './ebook-content.mjs';
 import {guideLink, promo, renderGuide, guideSitemap} from './ebook.mjs';
@@ -32,7 +33,7 @@ const downloadLabels={
 for(const [key,c] of Object.entries(content)){
  const [totalLabel,countNote]=downloadLabels[key];
  const url=base+(key==='en'?'':c.file),manual=app+(key==='pt'?'manual.html':`manual-${key}.html`);
- const update=release093[key],gallery=gallery090[key],current=release096[key],latest=release097[key],patch=release0971[key],units=release098[key];
+ const update=release093[key],gallery=gallery090[key],current=release096[key],latest=release097[key],patch=release0971[key],units=release098[key],next=release099[key];
  const screenshot=name=>'screenshots/'+name+'-'+key+'.webp';
  const heroFile=screenshot('rotary-finish'),workspaceFile=screenshot('cross-walnut-xyz'),indexFile=screenshot('indexed-machining'),simulationFile=screenshot('toolpath');
  const strategies=[...c.strategies.filter(([id])=>id!=='drilling'),...gallery.newOps].map(([id,title,description,tag])=>
@@ -76,9 +77,23 @@ ${promo(key)}
   <div class="release-focus tool-release">
    <div>
     <p class="eyebrow">${current.eyebrow} ${version}</p>
-    <h2 id="whats-new-title">${units.title}</h2>
+    <h2 id="whats-new-title">${next.title}</h2>
+    <p class="section-lead">${next.intro}</p>
+    <div class="actions">${btn(next.guide,manual+'#contorno-externo-chanfro-lados')}<a class="text-link" href="${repo}/releases/tag/v${version}">${current.notes} ↗</a></div>
+    <p>${next.tr}</p>
+   </div>
+   <div class="program-order">
+    <h3>${next.axis}</h3>
+    <p>${next.text}</p>
+    <div class="actions"><a class="text-link" href="${manual}#quatro-orientacao">${next.link} ↗</a></div>
+   </div>
+  </div>
+  <div class="release-focus tool-release">
+   <div>
+    <p class="eyebrow">OFICINA CAM 0.98.0</p>
+    <h2>${units.title}</h2>
     <p class="section-lead">${units.intro}</p>
-    <div class="actions">${btn(units.guide,manual+'#unidades')}<a class="text-link" href="${repo}/releases/tag/v${version}">${current.notes} ↗</a></div>
+    <div class="actions">${btn(units.guide,manual+'#unidades')}<a class="text-link" href="${repo}/releases/tag/v0.98.0">${current.notes} ↗</a></div>
    </div>
    <div class="program-order">
     <h3>${units.ramp}</h3>
