@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {release096, guides096} from './release-096.mjs';
-import {release097, release0971, version} from './release-097.mjs';
+import {release097, release0971} from './release-097.mjs';
+import {release098, version} from './release-098.mjs';
 import {release095,render095} from './release-095.mjs';
 import {guides} from './ebook-content.mjs';
 import {guideLink, promo, renderGuide, guideSitemap} from './ebook.mjs';
@@ -31,7 +32,7 @@ const downloadLabels={
 for(const [key,c] of Object.entries(content)){
  const [totalLabel,countNote]=downloadLabels[key];
  const url=base+(key==='en'?'':c.file),manual=app+(key==='pt'?'manual.html':`manual-${key}.html`);
- const update=release093[key],gallery=gallery090[key],current=release096[key],latest=release097[key],patch=release0971[key];
+ const update=release093[key],gallery=gallery090[key],current=release096[key],latest=release097[key],patch=release0971[key],units=release098[key];
  const screenshot=name=>'screenshots/'+name+'-'+key+'.webp';
  const heroFile=screenshot('rotary-finish'),workspaceFile=screenshot('cross-walnut-xyz'),indexFile=screenshot('indexed-machining'),simulationFile=screenshot('toolpath');
  const strategies=[...c.strategies.filter(([id])=>id!=='drilling'),...gallery.newOps].map(([id,title,description,tag])=>
@@ -51,7 +52,7 @@ for(const [key,c] of Object.entries(content)){
    const link=guides096[id];
    return `<article class="strategy"><a class="strategy-image" href="${file}" data-zoom aria-label="${esc(c.zoom+' · '+title)}"><img src="${file}" alt="${esc(title+' · '+tag)}" loading="lazy" width="800" height="460"><span class="expand" aria-hidden="true">⤢</span></a><div class="strategy-copy"><span class="tag">${tag}</span><h3>${title}</h3><p>${description}</p>${link?`<a class="text-link" href="${manual}#${link}" aria-label="${esc(current.guide)} · ${esc(title)}">${current.guide} ↗</a>`:''}</div></article>`;
  };
- const schema={'@context':'https://schema.org','@graph':[{'@type':'SoftwareApplication',name:'Oficina CAM',applicationCategory:'DesignApplication',operatingSystem:'Web browser, Windows, macOS, Linux',description:c.description,url:app,downloadUrl:repo+'/releases/latest',isAccessibleForFree:true,license:repo+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:[patch.title,patch.language,...latest.highlights.map(([title])=>title),update.indexed,...current.tools.map(x=>x[1]),...[...release095[key].features,...update.operations,...c.features].map(x=>x[0])],screenshot:[heroFile,workspaceFile,indexFile,simulationFile].map(file=>base+file),softwareVersion:version,releaseNotes:repo+'/releases/tag/v'+version,inLanguage:['en','pt-BR','es','de','it','fr','ru','tr'],author:{'@type':'Person',name:'Alex Campos'}},{'@type':'WebPage',name:c.title,url,inLanguage:c.lang,description:c.description},{'@type':'FAQPage',mainEntity:c.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
+ const schema={'@context':'https://schema.org','@graph':[{'@type':'SoftwareApplication',name:'Oficina CAM',applicationCategory:'DesignApplication',operatingSystem:'Web browser, Windows, macOS, Linux',description:c.description,url:app,downloadUrl:repo+'/releases/latest',isAccessibleForFree:true,license:repo+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:[units.title,units.ramp,patch.title,patch.language,...latest.highlights.map(([title])=>title),update.indexed,...current.tools.map(x=>x[1]),...[...release095[key].features,...update.operations,...c.features].map(x=>x[0])],screenshot:[heroFile,workspaceFile,indexFile,simulationFile].map(file=>base+file),softwareVersion:version,releaseNotes:repo+'/releases/tag/v'+version,inLanguage:['en','pt-BR','es','de','it','fr','ru','tr'],author:{'@type':'Person',name:'Alex Campos'}},{'@type':'WebPage',name:c.title,url,inLanguage:c.lang,description:c.description},{'@type':'FAQPage',mainEntity:c.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
  const html=`<!doctype html>
 <html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}"><meta name="theme-color" content="#101b23"><meta name="robots" content="index,follow"><link rel="canonical" href="${url}">${Object.entries(content).map(([k,v])=>`<link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:type" content="website"><meta property="og:site_name" content="Oficina CAM"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${c.lang.replace('-','_')}"><meta property="og:image" content="${base}${heroFile}"><meta property="og:image:alt" content="${esc(update.heroAlt)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=097-counts"><link rel="stylesheet" href="release-095.css"><link rel="stylesheet" href="release-096.css?v=0971"><link rel="stylesheet" href="guide-pair.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script type="module" src="site.js?v=097-counts"></script></head>
 <body id="top" data-language="${key}"><a class="skip" href="#main">${c.skip}</a>
@@ -75,9 +76,22 @@ ${promo(key)}
   <div class="release-focus tool-release">
    <div>
     <p class="eyebrow">${current.eyebrow} ${version}</p>
-    <h2 id="whats-new-title">${patch.title}</h2>
+    <h2 id="whats-new-title">${units.title}</h2>
+    <p class="section-lead">${units.intro}</p>
+    <div class="actions">${btn(units.guide,manual+'#unidades')}<a class="text-link" href="${repo}/releases/tag/v${version}">${current.notes} ↗</a></div>
+   </div>
+   <div class="program-order">
+    <h3>${units.ramp}</h3>
+    <p>${units.text}</p>
+    <div class="actions"><a class="text-link" href="${manual}#contorno-externo-rampa">${units.link} ↗</a></div>
+   </div>
+  </div>
+  <div class="release-focus tool-release">
+   <div>
+    <p class="eyebrow">OFICINA CAM 0.97.1</p>
+    <h2>${patch.title}</h2>
     <p class="section-lead">${patch.intro}</p>
-    <div class="actions">${btn(patch.guide,manual+'#gcode-por-ferramenta')}<a class="text-link" href="${repo}/releases/tag/v${version}">${current.notes} ↗</a></div>
+    <div class="actions">${btn(patch.guide,manual+'#gcode-por-ferramenta')}<a class="text-link" href="${repo}/releases/tag/v0.97.1">${current.notes} ↗</a></div>
    </div>
    <div class="program-order">
     <h3>${patch.example}</h3>

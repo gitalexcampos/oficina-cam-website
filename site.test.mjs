@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {release096, guides096} from './release-096.mjs';
-import {release097, release0971, version as currentVersion} from './release-097.mjs';
+import {release097, release0971} from './release-097.mjs';
+import {release098, version as currentVersion} from './release-098.mjs';
 import {release093} from './release-093.mjs';
 import {gallery090} from './gallery-090.mjs';
 import {content} from './content.mjs';
@@ -29,7 +30,7 @@ function release(version='v123.4.5') {
   })};
 }
 test('finds all six installers from the returned stable release without pinning a version',()=>{
-  for(const version of ['v0.97.1','v0.97.0','v0.96.0','v0.95.0','v0.94.0','v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
+  for(const version of ['v0.98.0','v0.97.1','v0.97.0','v0.96.0','v0.95.0','v0.94.0','v0.93.0','v0.92.0','v0.91.0','v0.90.0','v123.4.5','v200.0.0']) {
     const result=resolveInstallers(release(version));
     assert.equal(result.version,version);
     assert.equal(Object.keys(result.links).length,6);
@@ -183,7 +184,7 @@ for(const [language,c] of Object.entries(content)) test(`${language}: complete l
 const read=file=>fs.readFileSync(new URL(file,import.meta.url),'utf8');
 const bookPages=['ebook.html','ebook-pt.html'];
 const map=read('sitemap.xml');
-for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book links and localized 0.97 highlights',()=>{
+for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book links and localized release highlights',()=>{
   const html=read(c.file);
   const target=bookPages[Number(lang==='pt')];
   const callout=html.split('id="ebook"')[1].split('</section>')[0];
@@ -199,6 +200,7 @@ for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book link
   for(const feature of ['0.97.0','G53','G28','M00','M6','Estlcam','UCCNC','Mach3Mill','GRBL','Fusion','.cps','44253',release097[lang].title]) assert.ok(recent.includes(feature),feature);
   assert.ok(!recent.includes('0.96.0'));
   assert.ok(html.includes('OFICINA CAM '+currentVersion+'  / '));
+  for (const feature of [release098[lang].title,release098[lang].ramp,'1/4 in','#unidades','#contorno-externo-rampa']) assert.ok(recent.includes(feature),feature);
   const patch=release0971[lang];
   assert.deepEqual(Object.keys(patch).sort(),Object.keys(release0971.en).sort());
   for(const token of [currentVersion,patch.title,patch.language,'ZIP','Türkçe','/releases/tag/v0.97.0','/releases/tag/v'+currentVersion,'/manual-tr.html','/manual'+(lang==='pt'?'':'-'+lang)+'.html#gcode-por-ferramenta'])assert.ok(recent.includes(token),token);

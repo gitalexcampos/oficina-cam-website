@@ -1,5 +1,6 @@
 import {release096} from './release-096.mjs';
-import {release097, version} from './release-097.mjs';
+import {release097} from './release-097.mjs';
+import {version} from './release-098.mjs';
 import {release089} from './release-089.mjs';
 
 export const content={
