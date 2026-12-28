@@ -36,6 +36,9 @@
 }
 
 .program-order{background:#192c38;padding:clamp(18px,3vw,36px);border:1px solid #3d515e;border-radius:10px}
+.release-096 .shell>.program-order{display:grid;gap:16px;margin-bottom:clamp(40px,5vw,72px)}
+.release-096 .shell>.program-order p{max-width:86ch}
+.release-096 .shell>.program-order .actions{margin-top:6px;gap:16px 24px}
 .program-order h3,.turkish-guide h3{font-size:1.15rem;line-height:1.35}
 .program-order ol{margin:20px 0;padding:0;list-style:none}
 .program-order li{display:flex;align-items:center;gap:16px;padding:14px 0;font-weight:600;border-top:1px solid #3d515e}

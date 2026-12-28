@@ -1,4 +1,19 @@
-export const version = '0.100.0';
+export const version = '0.100.1';
+
+export const release1001 = {
+  en: {
+    title: '2D Roughing at multiple depths',
+    detail: 'Fixed a stock history error that could block simulation and G-code export with short flutes. Recalculate the affected operation after updating. Shank and tool holder collision checks remain active.'
+  },
+  pt: {
+    title: 'Desbaste 2D em várias camadas',
+    detail: 'Corrigimos o erro de estoque que podia impedir a simulação e a exportação do G-code quando a profundidade ultrapassava o comprimento de corte da fresa. Após atualizar, recalcule a operação afetada. A proteção contra colisões da haste e do porta-ferramenta continua ativa.'
+  },
+  es: {
+    title: 'Desbaste 2D en varias capas',
+    detail: 'Corregimos un error en el historial del material que podía bloquear la simulación y la exportación del código G con fresas de longitud de corte reducida. Tras actualizar, vuelve a calcular la operación afectada. Se mantienen las comprobaciones de colisión del mango y del portaherramientas.'
+  }
+};
 
 export const release100 = {
   en: {

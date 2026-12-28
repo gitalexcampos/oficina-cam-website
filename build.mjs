@@ -3,7 +3,7 @@ import {release096, guides096} from './release-096.mjs';
 import {release097, release0971} from './release-097.mjs';
 import {release098} from './release-098.mjs';
 import {release099, version as previousVersion} from './release-099.mjs';
-import {release100, version} from './release-0100.mjs';
+import {release100, release1001, version} from './release-0100.mjs';
 import {release095,render095} from './release-095.mjs';
 import {guides} from './ebook-content.mjs';
 import {guideLink, promo, renderGuide, guideSitemap} from './ebook.mjs';
@@ -57,7 +57,7 @@ for(const [key,c] of Object.entries(content)){
  };
  const schema={'@context':'https://schema.org','@graph':[{'@type':'SoftwareApplication',name:'Oficina CAM',applicationCategory:'DesignApplication',operatingSystem:'Web browser, Windows, macOS, Linux',description:c.description,url:app,downloadUrl:repo+'/releases/latest',isAccessibleForFree:true,license:repo+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:[highlights.title,highlights.pocket,...highlights.cards.map(([title])=>title),next.title,next.axis,units.title,units.ramp,patch.title,patch.language,...latest.highlights.map(([title])=>title),update.indexed,...current.tools.map(x=>x[1]),...[...release095[key].features,...update.operations,...c.features].map(x=>x[0])],screenshot:[heroFile,workspaceFile,indexFile,simulationFile].map(file=>base+file),softwareVersion:version,releaseNotes:repo+'/releases/tag/v'+version,inLanguage:['en','pt-BR','es','de','it','fr','ru','tr','pl'],author:{'@type':'Person',name:'Alex Campos'}},{'@type':'WebPage',name:c.title,url,inLanguage:c.lang,description:c.description},{'@type':'FAQPage',mainEntity:c.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
  const html=`<!doctype html>
-<html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}"><meta name="theme-color" content="#101b23"><meta name="robots" content="index,follow"><link rel="canonical" href="${url}">${Object.entries(content).map(([k,v])=>`<link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:type" content="website"><meta property="og:site_name" content="Oficina CAM"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${c.lang.replace('-','_')}"><meta property="og:image" content="${base}${heroFile}"><meta property="og:image:alt" content="${esc(update.heroAlt)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=097-counts"><link rel="stylesheet" href="release-095.css"><link rel="stylesheet" href="release-096.css?v=0971"><link rel="stylesheet" href="guide-pair.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script type="module" src="site.js?v=097-counts"></script></head>
+<html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}"><meta name="theme-color" content="#101b23"><meta name="robots" content="index,follow"><link rel="canonical" href="${url}">${Object.entries(content).map(([k,v])=>`<link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:type" content="website"><meta property="og:site_name" content="Oficina CAM"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${c.lang.replace('-','_')}"><meta property="og:image" content="${base}${heroFile}"><meta property="og:image:alt" content="${esc(update.heroAlt)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=097-counts"><link rel="stylesheet" href="release-095.css"><link rel="stylesheet" href="release-096.css?v=01001"><link rel="stylesheet" href="guide-pair.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script type="module" src="site.js?v=097-counts"></script></head>
 <body id="top" data-language="${key}"><a class="skip" href="#main">${c.skip}</a>
 <header class="header"><div class="shell header-inner"><a class="brand" href="${c.file}" aria-label="Oficina CAM"><img src="logo.svg" width="38" height="38" alt=""><span>OFICINA<span class="brand-light"> CAM</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">${c.menu} <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="${c.menu}">${c.nav.map((n,i)=>`<a href="#${['whats-new','toolpaths','features','downloads'][i]}">${n}</a>`).join('')}${guideLink(key)}</nav><div class="header-actions"><label class="language"><span class="sr-only">${c.language}</span><select aria-label="${c.language}">${Object.entries(content).map(([k,v])=>`<option value="${v.file}" ${k===key?'selected':''}>${{en:'EN',pt:'PT',es:'ES'}[k]}</option>`).join('')}</select></label>${btn(c.web,app,'primary top-cta')}</div></div></header>
 <main id="main">
@@ -76,12 +76,18 @@ for(const [key,c] of Object.entries(content)){
 ${promo(key)}
 <section class="section release-096" id="whats-new" aria-labelledby="whats-new-title">
  <div class="shell">
+  <div class="program-order">
+   <p class="eyebrow">${current.eyebrow} ${version}</p>
+   <h2 id="whats-new-title">${release1001[key].title}</h2>
+   <p>${release1001[key].detail}</p>
+   <div class="actions">${btn(c.desktop,'#downloads','outline')}<a class="text-link" href="${repo}/releases/tag/v${version}">${current.notes} ↗</a></div>
+  </div>
   <div class="release-focus tool-release">
    <div>
-    <p class="eyebrow">${current.eyebrow} ${version}</p>
-    <h2 id="whats-new-title">${highlights.title}</h2>
+    <p class="eyebrow">OFICINA CAM 0.100.0</p>
+    <h2>${highlights.title}</h2>
     <p class="section-lead">${highlights.intro}</p>
-    <div class="actions">${btn(highlights.guide,manual+'#mcp-desktop-chat')}<a class="text-link" href="${repo}/releases/tag/v${version}">${current.notes} ↗</a></div>
+    <div class="actions">${btn(highlights.guide,manual+'#mcp-desktop-chat')}<a class="text-link" href="${repo}/releases/tag/v0.100.0">${current.notes} ↗</a></div>
     <p class="caption">${highlights.privacy}</p>
    </div>
    <div class="program-order">
