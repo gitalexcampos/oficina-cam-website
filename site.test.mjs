@@ -5,7 +5,7 @@ import {release096, guides096} from './release-096.mjs';
 import {release097, release0971} from './release-097.mjs';
 import {release098} from './release-098.mjs';
 import {release099} from './release-099.mjs';
-import {release100, release1001, version as currentVersion} from './release-0100.mjs';
+import {release100, release1001, release1002, version as currentVersion} from './release-0100.mjs';
 import {release093} from './release-093.mjs';
 import {gallery090} from './gallery-090.mjs';
 import {content} from './content.mjs';
@@ -208,8 +208,12 @@ for (const [lang, c] of Object.entries(content)) test(lang+': direct e-book link
   for (const feature of [release098[lang].title,release098[lang].ramp,'1/4 in','#unidades','#contorno-externo-rampa']) assert.ok(recent.includes(feature),feature);
   for (const feature of [release099[lang].title,release099[lang].axis,release099[lang].tr,'#quatro-orientacao','#contorno-externo-chanfro-lados','/releases/tag/v0.98.0']) assert.ok(recent.includes(feature),feature);
   const update=release100[lang];
-  const latestFix=recent.split('OFICINA CAM 0.100.0')[0];
-  for(const token of [release1001[lang].title,release1001[lang].detail,'/releases/tag/v'+currentVersion,'href="#downloads"'])
+  const [latestUpdate,previousUpdate]=recent.split('OFICINA CAM 0.100.1');
+  const latestFix=previousUpdate.split('OFICINA CAM 0.100.0')[0];
+  assert.deepEqual(Object.keys(release1002[lang]),Object.keys(release1002.en));
+  for(const token of [...Object.values(release1002[lang]),'#mcp-desktop-ativar','/releases/tag/v'+currentVersion,'href="#downloads"'])
+    assert.ok(latestUpdate.includes(token),token);
+  for(const token of [release1001[lang].title,release1001[lang].detail,'/releases/tag/v0.100.1'])
     assert.ok(latestFix.includes(token),token);
   assert.ok(recent.includes('/releases/tag/v0.100.0'));
   assert.deepEqual(Object.keys(update),Object.keys(release100.en));

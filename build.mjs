@@ -3,7 +3,7 @@ import {release096, guides096} from './release-096.mjs';
 import {release097, release0971} from './release-097.mjs';
 import {release098} from './release-098.mjs';
 import {release099, version as previousVersion} from './release-099.mjs';
-import {release100, release1001, version} from './release-0100.mjs';
+import {release100, release1001, release1002, version} from './release-0100.mjs';
 import {release095,render095} from './release-095.mjs';
 import {guides} from './ebook-content.mjs';
 import {guideLink, promo, renderGuide, guideSitemap} from './ebook.mjs';
@@ -33,6 +33,7 @@ const downloadLabels={
 };
 for(const [key,c] of Object.entries(content)){
  const highlights=release100[key];
+ const assistants=release1002[key];
  const [totalLabel,countNote]=downloadLabels[key];
  const url=base+(key==='en'?'':c.file),manual=app+(key==='pt'?'manual.html':`manual-${key}.html`);
  const update=release093[key],gallery=gallery090[key],current=release096[key],latest=release097[key],patch=release0971[key],units=release098[key],next=release099[key];
@@ -78,9 +79,18 @@ ${promo(key)}
  <div class="shell">
   <div class="program-order">
    <p class="eyebrow">${current.eyebrow} ${version}</p>
-   <h2 id="whats-new-title">${release1001[key].title}</h2>
+   <h2 id="whats-new-title">${assistants.title}</h2>
+   <p>${assistants.detail}</p>
+   <p>${assistants.example}</p>
+   <div class="actions">${btn(c.desktop,'#downloads','outline')}
+    <a class="text-link" href="${manual}#mcp-desktop-ativar">${assistants.guide} ↗</a>
+    <a class="text-link" href="${repo}/releases/tag/v${version}">${current.notes} ↗</a></div>
+  </div>
+  <div class="program-order">
+   <p class="eyebrow">OFICINA CAM 0.100.1</p>
+   <h3>${release1001[key].title}</h3>
    <p>${release1001[key].detail}</p>
-   <div class="actions">${btn(c.desktop,'#downloads','outline')}<a class="text-link" href="${repo}/releases/tag/v${version}">${current.notes} ↗</a></div>
+   <a class="text-link" href="${repo}/releases/tag/v0.100.1">${current.notes} ↗</a>
   </div>
   <div class="release-focus tool-release">
    <div>

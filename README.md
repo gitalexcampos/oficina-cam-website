@@ -22,6 +22,8 @@ Open http://localhost:4180. Edit `content.mjs` and the `release-*.mjs` files for
 
 ## Current release
 
+Version 0.100.2 brings desktop agent selection, connection tests and permissions into AI settings. The built-in chat works independently of the optional local MCP server. Authorized agents can set up project fixtures and tool holder dimensions.
+
 Version 0.100.1 fixes a stock history error in multi-depth 2D Roughing. Recalculate affected operations after updating. Shank and holder collision checks remain active.
 
 Version 0.100.0 introduces desktop AI chat, geometry-based work zero, adaptive wall finishing, helical contours, larger STL imports and editable ADTECH and SZGH profiles. The interface has nine languages and the eight illustrated manuals now include Polish.

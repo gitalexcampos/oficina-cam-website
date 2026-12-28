@@ -1,4 +1,25 @@
-export const version = '0.100.1';
+export const version = '0.100.2';
+
+export const release1002 = {
+  en: {
+    title: 'Set up your desktop assistant',
+    detail: 'In Settings → Artificial intelligence, choose a default agent, test its connection and decide which edits it can make. The built-in chat works with the local MCP server turned off.',
+    example: 'Ask the agent to add clamps and enter your tool holder dimensions. Check their positions in the simulation before exporting G-code yourself.',
+    guide: 'Configure access and permissions'
+  },
+  pt: {
+    title: 'Configure o assistente no desktop',
+    detail: 'Em Configurações → Inteligência artificial, escolha o agente padrão, teste a conexão e defina o que ele pode alterar. O chat interno funciona mesmo com o servidor MCP local desligado.',
+    example: 'Peça ao agente para cadastrar os fixadores e as medidas do porta-ferramenta. Confira a posição de cada um na simulação antes de exportar o G-code.',
+    guide: 'Configurar acesso e permissões'
+  },
+  es: {
+    title: 'Configura tu asistente en la versión de escritorio',
+    detail: 'En Configuración → Inteligencia artificial, elige el agente predeterminado, prueba la conexión y decide qué puede modificar. El chat integrado funciona incluso con el servidor MCP local desactivado.',
+    example: 'Pide al agente que añada las sujeciones e introduzca las dimensiones del portaherramientas. Revisa sus posiciones en la simulación antes de exportar el código G.',
+    guide: 'Configurar el acceso y los permisos'
+  }
+};
 
 export const release1001 = {
   en: {
