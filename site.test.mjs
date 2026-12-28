@@ -282,3 +282,18 @@ test('no book downloads in the public media directory',()=>{
   assert.equal(files.filter(f=>/\.(?:pdf|epub|zip)$/i.test(f)).length,0);
   assert.equal(files.filter(f=>f.startsWith('page-')).length,6);
 });
+
+test('Homebrew command and macOS security notice appear next to the existing DMGs in each language',()=>{
+  for(const [file, heading] of [['index.html','Install on macOS'],['pt.html','Instalar no macOS'],['es.html','Instalar en macOS']]){
+    const html=read(file);
+    const downloads=html.split('id="downloads"')[1].split('</section>')[0];
+    const instruction=downloads.split('id="homebrew"')[1];
+    assert.ok(instruction?.includes(heading), file);
+    assert.ok(instruction.includes('Apple Silicon') && instruction.includes('Intel'));
+    assert.match(instruction,/<p class="brew-security"><strong>[^<]*Gatekeeper[^<]*0\.100\.2[^<]*Apple[^<]*macOS/);
+    assert.ok(instruction.includes('https://github.com/gitalexcampos/homebrew-tap#update-or-remove'));
+    assert.ok(instruction.includes('>brew install --cask gitalexcampos/tap/oficina-cam</code>'));
+    assert.doesNotMatch(instruction,/--no-quarantine|xattr|sudo|spctl/);
+    assert.equal((downloads.match(/· \.dmg/g)||[]).length,2);
+  }
+});
