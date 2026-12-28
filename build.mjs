@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import {release096, guides096} from './release-096.mjs';
 import {release097, release0971} from './release-097.mjs';
 import {release098} from './release-098.mjs';
-import {release099, version} from './release-099.mjs';
+import {release099, version as previousVersion} from './release-099.mjs';
+import {release100, version} from './release-0100.mjs';
 import {release095,render095} from './release-095.mjs';
 import {guides} from './ebook-content.mjs';
 import {guideLink, promo, renderGuide, guideSitemap} from './ebook.mjs';
@@ -10,7 +11,7 @@ import {content, demoVideoId} from './content.mjs';
 import {gallery090} from './gallery-090.mjs';
 import {release093} from './release-093.mjs';
 import {release091} from './release-091.mjs';
-const manuals={en:'English',pt:'Português',es:'Español',de:'Deutsch',it:'Italiano',fr:'Français',tr:'Türkçe'};
+const manuals={en:'English',pt:'Português',es:'Español',de:'Deutsch',it:'Italiano',fr:'Français',tr:'Türkçe',pl:'Polski'};
 const base='https://www.oficinacam.com/';
 const app='https://app.oficinacam.com/';
 const repo='https://github.com/gitalexcampos/oficina-cam';
@@ -31,6 +32,7 @@ const downloadLabels={
  es:['Descargas de la versión de escritorio','Todas las versiones estables · Incluye descargas repetidas de los instaladores']
 };
 for(const [key,c] of Object.entries(content)){
+ const highlights=release100[key];
  const [totalLabel,countNote]=downloadLabels[key];
  const url=base+(key==='en'?'':c.file),manual=app+(key==='pt'?'manual.html':`manual-${key}.html`);
  const update=release093[key],gallery=gallery090[key],current=release096[key],latest=release097[key],patch=release0971[key],units=release098[key],next=release099[key];
@@ -53,7 +55,7 @@ for(const [key,c] of Object.entries(content)){
    const link=guides096[id];
    return `<article class="strategy"><a class="strategy-image" href="${file}" data-zoom aria-label="${esc(c.zoom+' · '+title)}"><img src="${file}" alt="${esc(title+' · '+tag)}" loading="lazy" width="800" height="460"><span class="expand" aria-hidden="true">⤢</span></a><div class="strategy-copy"><span class="tag">${tag}</span><h3>${title}</h3><p>${description}</p>${link?`<a class="text-link" href="${manual}#${link}" aria-label="${esc(current.guide)} · ${esc(title)}">${current.guide} ↗</a>`:''}</div></article>`;
  };
- const schema={'@context':'https://schema.org','@graph':[{'@type':'SoftwareApplication',name:'Oficina CAM',applicationCategory:'DesignApplication',operatingSystem:'Web browser, Windows, macOS, Linux',description:c.description,url:app,downloadUrl:repo+'/releases/latest',isAccessibleForFree:true,license:repo+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:[units.title,units.ramp,patch.title,patch.language,...latest.highlights.map(([title])=>title),update.indexed,...current.tools.map(x=>x[1]),...[...release095[key].features,...update.operations,...c.features].map(x=>x[0])],screenshot:[heroFile,workspaceFile,indexFile,simulationFile].map(file=>base+file),softwareVersion:version,releaseNotes:repo+'/releases/tag/v'+version,inLanguage:['en','pt-BR','es','de','it','fr','ru','tr'],author:{'@type':'Person',name:'Alex Campos'}},{'@type':'WebPage',name:c.title,url,inLanguage:c.lang,description:c.description},{'@type':'FAQPage',mainEntity:c.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
+ const schema={'@context':'https://schema.org','@graph':[{'@type':'SoftwareApplication',name:'Oficina CAM',applicationCategory:'DesignApplication',operatingSystem:'Web browser, Windows, macOS, Linux',description:c.description,url:app,downloadUrl:repo+'/releases/latest',isAccessibleForFree:true,license:repo+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:[highlights.title,highlights.pocket,...highlights.cards.map(([title])=>title),next.title,next.axis,units.title,units.ramp,patch.title,patch.language,...latest.highlights.map(([title])=>title),update.indexed,...current.tools.map(x=>x[1]),...[...release095[key].features,...update.operations,...c.features].map(x=>x[0])],screenshot:[heroFile,workspaceFile,indexFile,simulationFile].map(file=>base+file),softwareVersion:version,releaseNotes:repo+'/releases/tag/v'+version,inLanguage:['en','pt-BR','es','de','it','fr','ru','tr','pl'],author:{'@type':'Person',name:'Alex Campos'}},{'@type':'WebPage',name:c.title,url,inLanguage:c.lang,description:c.description},{'@type':'FAQPage',mainEntity:c.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
  const html=`<!doctype html>
 <html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.title)}</title><meta name="description" content="${esc(c.description)}"><meta name="theme-color" content="#101b23"><meta name="robots" content="index,follow"><link rel="canonical" href="${url}">${Object.entries(content).map(([k,v])=>`<link rel="alternate" hreflang="${v.lang}" href="${base+(k==='en'?'':v.file)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${base}"><meta property="og:type" content="website"><meta property="og:site_name" content="Oficina CAM"><meta property="og:title" content="${esc(c.title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${c.lang.replace('-','_')}"><meta property="og:image" content="${base}${heroFile}"><meta property="og:image:alt" content="${esc(update.heroAlt)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=097-counts"><link rel="stylesheet" href="release-095.css"><link rel="stylesheet" href="release-096.css?v=0971"><link rel="stylesheet" href="guide-pair.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><script type="module" src="site.js?v=097-counts"></script></head>
 <body id="top" data-language="${key}"><a class="skip" href="#main">${c.skip}</a>
@@ -77,9 +79,28 @@ ${promo(key)}
   <div class="release-focus tool-release">
    <div>
     <p class="eyebrow">${current.eyebrow} ${version}</p>
-    <h2 id="whats-new-title">${next.title}</h2>
+    <h2 id="whats-new-title">${highlights.title}</h2>
+    <p class="section-lead">${highlights.intro}</p>
+    <div class="actions">${btn(highlights.guide,manual+'#mcp-desktop-chat')}<a class="text-link" href="${repo}/releases/tag/v${version}">${current.notes} ↗</a></div>
+    <p class="caption">${highlights.privacy}</p>
+   </div>
+   <div class="program-order">
+    <h3>${highlights.pocket}</h3>
+    <p>${highlights.detail}</p>
+    <p class="caption">${highlights.example}</p>
+    <div class="actions"><a class="text-link" href="${manual}#adaptativo-2d">${highlights.link} ↗</a></div>
+   </div>
+  </div>
+  <div class="release-highlights">
+   ${highlights.cards.map(([title,detail,id])=>`<article><h3>${title}</h3><p>${detail}</p><a class="text-link" href="${manual}#${id}" aria-label="${esc(current.guide+' · '+title)}">${current.guide} ↗</a></article>`).join('')}
+  </div>
+  <p class="caption">${highlights.posts} <a class="text-link" href="${manual}#pos-editor-inicio">${current.library} ↗</a></p>
+  <div class="release-focus tool-release">
+   <div>
+    <p class="eyebrow">OFICINA CAM ${previousVersion}</p>
+    <h2>${next.title}</h2>
     <p class="section-lead">${next.intro}</p>
-    <div class="actions">${btn(next.guide,manual+'#contorno-externo-chanfro-lados')}<a class="text-link" href="${repo}/releases/tag/v${version}">${current.notes} ↗</a></div>
+    <div class="actions">${btn(next.guide,manual+'#contorno-externo-chanfro-lados')}<a class="text-link" href="${repo}/releases/tag/v${previousVersion}">${current.notes} ↗</a></div>
     <p>${next.tr}</p>
    </div>
    <div class="program-order">
@@ -204,7 +225,7 @@ ${render095(key, manual)}
  <dl>${[['windows','Windows'],['macos','macOS'],['linux','Linux']].map(([id,name])=>`<div><dt>${name}</dt><dd data-count="${id}"></dd></div>`).join('')}</dl>
  <small>${countNote}</small>
 </div>
-<div class="release-heading"><h3>${c.releaseLabel} <span id="release-version"></span></h3><a id="release-files" href="${repo}/releases/latest">${c.releaseLink}</a></div><p id="release-status" role="status" data-loading="${esc(c.loading)}" data-ready="${esc(c.ready)}" data-fallback="${esc(c.fallback)}" data-fallback-link="${esc(c.releaseLink)}">${c.loading}</p><div class="download-grid"><article><div class="platform-symbol" aria-hidden="true">⊞</div><h3>${c.windows}</h3>${assetButton('windows-exe','.exe')}${assetButton('windows-msi','.msi')}</article><article><div class="platform-symbol" aria-hidden="true">⌘</div><h3>${c.mac}</h3>${assetButton('mac-arm',c.apple+' · .dmg')}${assetButton('mac-intel',c.intel+' · .dmg')}</article><article><div class="platform-symbol" aria-hidden="true">&gt;_</div><h3>${c.linux}</h3>${assetButton('linux-appimage','AppImage')}${assetButton('linux-deb','Debian · .deb')}</article></div><p class="caption">${c.downloadsNote} <a class="text-link" href="${manual}#novidades">${latest.read} ↗</a></p></div></section>
+<div class="release-heading"><h3>${c.releaseLabel} <span id="release-version">v${version}</span></h3><a id="release-files" href="${repo}/releases/tag/v${version}">${c.releaseLink}</a></div><p id="release-status" role="status" data-loading="${esc(c.loading)}" data-ready="${esc(c.ready)}" data-fallback="${esc(c.fallback)}" data-fallback-link="${esc(c.releaseLink)}">${c.loading}</p><div class="download-grid"><article><div class="platform-symbol" aria-hidden="true">⊞</div><h3>${c.windows}</h3>${assetButton('windows-exe','.exe')}${assetButton('windows-msi','.msi')}</article><article><div class="platform-symbol" aria-hidden="true">⌘</div><h3>${c.mac}</h3>${assetButton('mac-arm',c.apple+' · .dmg')}${assetButton('mac-intel',c.intel+' · .dmg')}</article><article><div class="platform-symbol" aria-hidden="true">&gt;_</div><h3>${c.linux}</h3>${assetButton('linux-appimage','AppImage')}${assetButton('linux-deb','Debian · .deb')}</article></div><p class="caption">${c.downloadsNote} <a class="text-link" href="${manual}#novidades">${latest.read} ↗</a></p></div></section>
 <section class="section roadmap" id="roadmap" aria-labelledby="roadmap-title">
  <div class="shell section-heading">
   <div><p class="eyebrow">${c.roadmapEye}</p><h2 id="roadmap-title">${c.roadmapTitle}</h2></div>

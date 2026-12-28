@@ -22,13 +22,15 @@ Open http://localhost:4180. Edit `content.mjs` and the `release-*.mjs` files for
 
 ## Current release
 
-The 0.99.0 highlights cover 2D Chamfer selection across parts, A/B rotary mounting and the Turkish terminology update. The 0.98.0 highlights cover millimeters, inches, independent NC output units and continuous contour ramping. The 0.97.1 highlights illustrate a three-file T1 → T2 → T1 sequence, explain the web ZIP and desktop folder choices, and link to the new Turkish edition of the manual. The app has eight interface languages and seven illustrated manuals.
+Version 0.100.0 introduces desktop AI chat, geometry-based work zero, adaptive wall finishing, helical contours, larger STL imports and editable ADTECH and SZGH profiles. The interface has nine languages and the eight illustrated manuals now include Polish.
+
+The 0.99.0 highlights cover 2D Chamfer selection across parts, A/B rotary mounting and the Turkish terminology update. The 0.98.0 highlights cover millimeters, inches, independent NC output units and continuous contour ramping. The 0.97.1 highlights illustrate a three-file T1 → T2 → T1 sequence, explain the web ZIP and desktop folder choices, and link to the new Turkish edition of the manual.
 
 The 0.97.0 highlights link to the experimental CPS import guide, the tested XYZ profiles, safe retracts, native Estlcam settings and lead-in and lead-out controls. Localized screenshots show the Oficina CAM UCCNC example with and without line numbers. The three homepages retain 17 machining examples, the visual .ofpost editor, the FANUC walkthrough and the earlier 0.96 video. The screenshots show software previews. They do not validate a physical machine.
 
 ## Latest desktop installers
 
-On each homepage load, the site queries the public GitHub API's `/repos/gitalexcampos/oficina-cam/releases/latest` endpoint. The six download buttons resolve to installer assets of that stable release, including separate Apple Silicon and Intel macOS installers. Installer links are resolved at runtime. The release notes on GitHub also include a direct download table for that version. Drafts, prereleases, mismatched release tags and external asset hosts are rejected.
+On each homepage load, the site queries the public GitHub API's `/repos/gitalexcampos/oficina-cam/releases/latest` endpoint. The six download buttons resolve to installer assets of that stable release, including separate Apple Silicon and Intel macOS installers. Installer links are resolved at runtime. The release notes link to the corresponding version on GitHub. Drafts, prereleases, mismatched release tags and external asset hosts are rejected.
 
 If GitHub is unavailable, rate-limited, or an installer is missing, the affected buttons open the official **latest release page**. They never fall back to an older cached installer. The browser app always links to its existing Pages URL.
 

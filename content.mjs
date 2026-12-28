@@ -1,6 +1,6 @@
 import {release096} from './release-096.mjs';
 import {release097} from './release-097.mjs';
-import {version} from './release-099.mjs';
+import {release100, version} from './release-0100.mjs';
 import {release089} from './release-089.mjs';
 
 export const content={
@@ -125,7 +125,11 @@ Object.assign(content.es, {
 for (const [language, page] of Object.entries(content)) {
   const update = release089[language], current = release096[language];
   page.eyebrow = 'OFICINA CAM ' + version + '  /  ' + page.eyebrow;
-  page.faq[3][1] = release097[language].faq;
+  const highlights = release100[language];
+  page.faq[3][1] = release097[language].faq + ' ' + highlights.posts;
+  page.features[8][1] = highlights.languages;
+  page.downloadsNote = highlights.downloads;
+  page.privacyConnections += ' ' + highlights.privacy;
   page.features[7] = release097[language].feature;
   const operations = new Map(page.strategies.map(([id, ...details]) => [id, details]));
   operations.get('contours2d')[1] = current.rough;
